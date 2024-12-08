@@ -17,11 +17,11 @@ public class MLanguageProvider extends LanguageProvider implements IConditionBui
     protected void addTranslations() {
         String MID = Base.ModID;
         Resources.ITEMS.forEach(info -> {
-            this.add("item."+MID+"."+info.GetID(),ThatRussian?info.Name.Rus:info.Name.Eng);
+            this.add("item."+MID+"."+info.getID(),ThatRussian?info.Name.Rus:info.Name.Eng);
         });
 
         Resources.BLOCKS.forEach(info -> {
-            this.add("block."+MID+"."+info.GetID(),ThatRussian?info.Name.Rus:info.Name.Eng);
+            this.add("block."+MID+"."+info.getID(),ThatRussian?info.Name.Rus:info.Name.Eng);
         });
     }
 }

@@ -8,6 +8,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import woowz_brigadir.lib.survivaltools.Base;
+import woowz_brigadir.lib.survivaltools.Resources;
 import woowz_brigadir.lib.survivaltools.customcomponents.ID_R_E;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STItem;
 
@@ -18,7 +19,7 @@ public class MITEMS {
     public static void REGISTER(IEventBus bus){ITEMS.register(bus);}
 
     public static void REGISTERITEM(STItem info){
-        MITEMS.Register_DefaultItem(info.Name,()->new Item(new Item.Properties()));
+        Resources.REGISTERED_ITEMS.put(info.getID(),MITEMS.Register_DefaultItem(info.Name,()->new Item(new Item.Properties())));
     }
 
     /*======================================================================*/

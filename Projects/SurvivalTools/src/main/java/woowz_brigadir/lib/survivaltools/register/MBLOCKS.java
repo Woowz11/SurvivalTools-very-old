@@ -8,6 +8,7 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import woowz_brigadir.lib.survivaltools.Base;
+import woowz_brigadir.lib.survivaltools.Resources;
 import woowz_brigadir.lib.survivaltools.customcomponents.ID_R_E;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STBlock;
 
@@ -18,7 +19,7 @@ public class MBLOCKS {
     public static void REGISTER(IEventBus bus){BLOCKS.register(bus);}
 
     public static void REGISTERBLOCK(STBlock info){
-        MBLOCKS.Register_DefaultBlock(info.Name,()->new Block(BlockBehaviour.Properties.of()));
+        Resources.REGISTERED_BLOCKS.put(info.getID(),MBLOCKS.Register_DefaultBlock(info.Name,()->new Block(BlockBehaviour.Properties.of())));
     }
 
     /*======================================================================*/
@@ -26,7 +27,6 @@ public class MBLOCKS {
     /* Регистрация обычного блока */
     public static <T extends Block> RegistryObject<T> Register_DefaultBlock(ID_R_E name, Supplier<T> sup){
         String ID = name.ID;
-        LogUtils.getLogger().info("REGISTER BLOCK "+name.toString());
         RegistryObject<T> result = BLOCKS.register(ID,sup);
         MITEMS.Register_Block(name,result);
         return result;

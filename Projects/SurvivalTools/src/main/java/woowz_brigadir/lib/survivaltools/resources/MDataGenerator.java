@@ -1,6 +1,5 @@
 package woowz_brigadir.lib.survivaltools.resources;
 
-import com.mojang.logging.LogUtils;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
@@ -16,8 +15,6 @@ import java.util.concurrent.CompletableFuture;
 public class MDataGenerator {
     @SubscribeEvent
     public static void gatherData(GatherDataEvent event){
-        LogUtils.getLogger().info("START REGISTER DATAGENERATOR");
-
         DataGenerator DG = event.getGenerator();
         PackOutput PO = DG.getPackOutput();
         ExistingFileHelper EFH = event.getExistingFileHelper();
@@ -26,6 +23,12 @@ public class MDataGenerator {
         /* Установка языка */
         DG.addProvider(event.includeClient(), new MLanguageProvider(PO,false));
         DG.addProvider(event.includeClient(), new MLanguageProvider(PO,true));
-        LogUtils.getLogger().info("REGISTER DATAGENERATOR");
+
+        /* Генерация моделек */
+        DG.addProvider(event.includeClient(),new MBlockModelProvider(PO,EFH));
+        DG.addProvider(event.includeClient(),new MItemModelProvider(PO,EFH));
+
+        /* Генерация blockstates */
+        DG.addProvider(event.includeClient(),new MBlockStateProvider(PO,EFH));
     }
 }
