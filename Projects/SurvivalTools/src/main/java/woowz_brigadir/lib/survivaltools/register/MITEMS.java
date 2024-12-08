@@ -8,15 +8,28 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import woowz_brigadir.lib.survivaltools.Base;
+import woowz_brigadir.lib.survivaltools.customcomponents.ID_R_E;
+import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STItem;
+
+import java.util.function.Supplier;
 
 public class MITEMS {
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, Base.ModID);
     public static void REGISTER(IEventBus bus){ITEMS.register(bus);}
 
-    public static final RegistryObject<Item> TEST = ITEMS.register("test",
-            ()-> new Item(new Item.Properties()));
+    public static void REGISTERITEM(STItem info){
+        MITEMS.Register_DefaultItem(info.Name,()->new Item(new Item.Properties()));
+    }
 
-    public static <T extends Block> void REGISTER_BLOCK(String name, RegistryObject<T> block){
-        ITEMS.register(name,()->new BlockItem(block.get(), new Item.Properties()));
+    /*======================================================================*/
+
+    /* Регистрация обычного предмета */
+    public static <T extends Item> RegistryObject<T> Register_DefaultItem(ID_R_E name, Supplier<T> sup){
+        return ITEMS.register(name.ID,sup);
+    }
+
+    /* Регистрация блочного предмета */
+    public static <T extends Block> void Register_Block(ID_R_E name, RegistryObject<T> block){
+        Register_DefaultItem(name,()->new BlockItem(block.get(),new Item.Properties()));
     }
 }
