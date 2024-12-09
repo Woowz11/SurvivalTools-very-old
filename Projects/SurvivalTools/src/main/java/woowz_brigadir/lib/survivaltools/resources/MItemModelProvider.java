@@ -6,6 +6,7 @@ import net.minecraftforge.client.model.generators.ItemModelProvider;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import woowz_brigadir.lib.survivaltools.Base;
 import woowz_brigadir.lib.survivaltools.Resources;
+import woowz_brigadir.lib.survivaltools.customcomponents.BlockInfo;
 
 public class MItemModelProvider extends ItemModelProvider {
 
@@ -21,6 +22,12 @@ public class MItemModelProvider extends ItemModelProvider {
 
         Resources.BLOCKS.forEach(info -> {
             this.withExistingParent(info.getID(),ResourceLocation.fromNamespaceAndPath(Base.ModID,"block/"+info.getID()));
+            if(info.Info!=null) {
+                BlockInfo i = info.Info;
+                if (i.ExtraBlocks.CreateSlab){
+                    this.withExistingParent(info.getID()+"_slab",ResourceLocation.fromNamespaceAndPath(Base.ModID,"block/"+info.getID()+"_slab"));
+                }
+            }
         });
     }
 }

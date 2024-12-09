@@ -1,10 +1,12 @@
 package woowz_brigadir.lib.survivaltools.mixin;
 
+import com.mojang.logging.LogUtils;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraftforge.registries.RegistryObject;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -126,8 +128,13 @@ public class MixinCreativeModeTabs {
         if(Items.size()==0){
             CATEGORY.accept(net.minecraft.world.item.Items.DIAMOND);
         }else{
-            Items.forEach(item -> {
-                CATEGORY.accept(Resources.REGISTERED_ITEMS.get(item).get());
+            Items.forEach(id -> {
+                RegistryObject<Item> item = Resources.REGISTERED_ITEMS.get(id);
+                if(item!=null) {
+                    CATEGORY.accept(item.get());
+                }else{
+                    LogUtils.getLogger().error("ST+: ID ["+id+"] NOT FOUND IN CREATIVE CATEGORIES!");
+                }
             });
         }
         return CATEGORY;

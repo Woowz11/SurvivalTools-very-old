@@ -17,4 +17,11 @@ public class ID_R_E {
     public String toString(){
         return ID+" | "+Rus+" | "+Eng;
     }
+
+    public ID_R_E cloneWithoutLang(String ID_){
+        return new ID_R_E(ID_);
+    }
+    public ID_R_E cloneWithoutLang(){
+        return new ID_R_E(ID);
+    }
 }

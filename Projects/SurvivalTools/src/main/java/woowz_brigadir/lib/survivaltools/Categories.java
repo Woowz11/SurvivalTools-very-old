@@ -1,5 +1,8 @@
 package woowz_brigadir.lib.survivaltools;
 
+import woowz_brigadir.lib.survivaltools.customcomponents.BlockInfo;
+import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STBlock;
+
 public class Categories {
     private static void ADD(int category, String ID){
         switch (category){
@@ -23,6 +26,16 @@ public class Categories {
                 break;
             case 10: Resources.CATEGORY_Debug.add(ID);
                 break;
+        }
+
+        if(Resources.BLOCKS_INFO.get(ID)!=null){
+            STBlock info = Resources.BLOCKS_INFO.get(ID);
+            if(info.Info!=null){
+                BlockInfo i = info.Info;
+                if(i.ExtraBlocks.CreateSlab){
+                    ADD(category,ID+"_slab");
+                }
+            }
         }
     }
 
@@ -48,7 +61,7 @@ public class Categories {
 
         /* Отладка */
         ADD(10,"debug_notfound");
-        ADD(10,"test_block");
-        ADD(10,"test");
+        ADD(10,"debug_test_block");
+        ADD(10,"debug_test");
     }
 }
