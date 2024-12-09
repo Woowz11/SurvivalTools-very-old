@@ -15,7 +15,7 @@ public class MBlockModelProvider extends BlockModelProvider {
     @Override
     protected void registerModels() {
         Resources.BLOCKS.forEach(info -> {
-            this.singleTexture(info.getID(), ResourceLocation.withDefaultNamespace("block/cube_all"),"all",ResourceLocation.fromNamespaceAndPath(Base.ModID,info.TextureBase));
+            this.singleTexture(info.getID(), ResourceLocation.withDefaultNamespace("block/cube_all"),"all",ResourceLocation.fromNamespaceAndPath(Base.ModID,info.Texture.Base));
         });
     }
 }

@@ -1,8 +1,5 @@
 {
+  "block.st.debug_notfound": "Не найденный блок!",
   "block.st.test_block": "блок тупицы",
-  "block.st.test_block1": "блок негра",
-  "block.st.test_block2": "блок дубня",
-  "block.st.test_block3": "блок обамы",
-  "block.st.test_block4": "блок дебила",
   "item.st.test": "предмет говна"
 }

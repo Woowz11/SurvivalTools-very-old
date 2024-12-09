@@ -16,7 +16,7 @@ public class MItemModelProvider extends ItemModelProvider {
     @Override
     protected void registerModels() {
         Resources.ITEMS.forEach(info -> {
-            this.singleTexture(info.getID(), ResourceLocation.withDefaultNamespace("item/generated"),"layer0",ResourceLocation.fromNamespaceAndPath(Base.ModID,info.TextureBase));
+            this.singleTexture(info.getID(), ResourceLocation.withDefaultNamespace("item/generated"),"layer0",ResourceLocation.fromNamespaceAndPath(Base.ModID,info.Texture.Base));
         });
 
         Resources.BLOCKS.forEach(info -> {

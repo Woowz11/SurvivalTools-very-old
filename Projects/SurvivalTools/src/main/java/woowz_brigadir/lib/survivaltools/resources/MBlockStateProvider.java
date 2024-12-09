@@ -18,7 +18,7 @@ public class MBlockStateProvider extends BlockStateProvider {
     protected void registerStatesAndModels() {
         Resources.BLOCKS.forEach(info -> {
             Block block = Resources.REGISTERED_BLOCKS.get(info.getID()).get();
-            this.simpleBlock(block,this.models().cubeAll(info.getID(),ResourceLocation.fromNamespaceAndPath(Base.ModID,info.TextureBase)));
+            this.simpleBlock(block,this.models().cubeAll(info.getID(),ResourceLocation.fromNamespaceAndPath(Base.ModID,info.Texture.Base)));
         });
     }
 }
