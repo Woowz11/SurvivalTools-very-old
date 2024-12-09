@@ -1,0 +1,14 @@
+{
+	"itemGroup.buildingBlocks": "Natural Blocks",
+	"itemGroup.coloredBlocks" : "Natural Blocks +",
+	"itemGroup.natural"       : "Building Blocks",
+	"itemGroup.functional"    : "Building Blocks +",
+	"itemGroup.redstone"      : "Interactive Blocks",
+	"itemGroup.tools"         : "Resources",
+	"itemGroup.combat"        : "Consumable",
+	"itemGroup.foodAndDrink"  : "Tools & Weapons",
+	"itemGroup.ingredients"   : "Clothes",
+	"itemGroup.op"            : "Debug",
+	
+	"itemGroup.hotbar"        : "Saved Objects"
+}

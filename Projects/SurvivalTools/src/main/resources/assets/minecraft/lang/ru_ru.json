@@ -1,0 +1,14 @@
+{
+	"itemGroup.buildingBlocks": "Природные блоки",
+	"itemGroup.coloredBlocks" : "Природные блоки +",
+	"itemGroup.natural"       : "Строительные блоки",
+	"itemGroup.functional"    : "Строительные блоки +",
+	"itemGroup.redstone"      : "Интерактивные блоки",
+	"itemGroup.tools"         : "Ресурсы",
+	"itemGroup.combat"        : "Потребляемое",
+	"itemGroup.foodAndDrink"  : "Инструменты и оружие",
+	"itemGroup.ingredients"   : "Одежда",
+	"itemGroup.op"            : "Отладка",
+	
+	"itemGroup.hotbar"        : "Сохранённые объекты"
+}

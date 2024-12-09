@@ -31,6 +31,6 @@ public class MITEMS {
 
     /* Регистрация блочного предмета */
     public static <T extends Block> void Register_Block(ID_R_E name, RegistryObject<T> block){
-        Register_DefaultItem(name,()->new BlockItem(block.get(),new Item.Properties()));
+        Resources.REGISTERED_ITEMS.put(name.ID,MITEMS.Register_DefaultItem(name,()->new BlockItem(block.get(),new Item.Properties())));
     }
 }

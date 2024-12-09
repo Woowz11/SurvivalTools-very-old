@@ -36,7 +36,19 @@ public class Resources {
     /*======================================================================*/
 
     public static Map<String, RegistryObject<Block>> REGISTERED_BLOCKS = new HashMap<>();
-    public static Map<String, RegistryObject<Item>> REGISTERED_ITEMS = new HashMap<>();
+    public static Map<String, RegistryObject<Item>>  REGISTERED_ITEMS  = new HashMap<>();
+
+    /* Категории */
+    public static List<String> CATEGORY_NatBlocks      = new ArrayList<>();
+    public static List<String> CATEGORY_NatBlocksPlus  = new ArrayList<>();
+    public static List<String> CATEGORY_BildBlocks     = new ArrayList<>();
+    public static List<String> CATEGORY_BildBlocksPlus = new ArrayList<>();
+    public static List<String> CATEGORY_InterBlocks    = new ArrayList<>();
+    public static List<String> CATEGORY_Resources      = new ArrayList<>();
+    public static List<String> CATEGORY_FoodDrinkMed   = new ArrayList<>();
+    public static List<String> CATEGORY_ToolsWeapons   = new ArrayList<>();
+    public static List<String> CATEGORY_Clothes        = new ArrayList<>();
+    public static List<String> CATEGORY_Debug          = new ArrayList<>();
 
     public static void REGISTERALL_DEFERRED(IEventBus bus){
         ITEMS.forEach(info -> {
@@ -51,5 +63,7 @@ public class Resources {
         MITEMS.REGISTER(bus);
         /* Регистрация блоков */
         MBLOCKS.REGISTER(bus);
+
+        Categories.CREATE_CATEGORIES();
     }
 }
