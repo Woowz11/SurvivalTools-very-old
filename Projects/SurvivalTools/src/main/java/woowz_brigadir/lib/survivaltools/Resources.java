@@ -4,6 +4,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.RegistryObject;
+import woowz_brigadir.lib.survivaltools.customcomponents.BlockInfo;
 import woowz_brigadir.lib.survivaltools.customcomponents.ID_R_E;
 import woowz_brigadir.lib.survivaltools.customcomponents.TextureInfo;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STBlock;
@@ -25,12 +26,17 @@ public class Resources {
 
     public static final List<STBlock> BLOCKS = new ArrayList<>(Arrays.asList(
             /* Отладочные блоки */
-            new STBlock(new ID_R_E("debug_notfound","Не найденный блок!","Block not found!"),new TextureInfo("block/debug/notfound")),
+            new STBlock(new ID_R_E("debug_notfound","Не найденный блок!","Block not found!"),
+                    new TextureInfo("block/debug/notfound")),
+            new STBlock(new ID_R_E("test_block","Тестовый блок","Test block")),
 
-            new STBlock(new ID_R_E("test_block","блок тупицы","studpi blick"))
+            /* Строительные блоки */
+            new STBlock(new ID_R_E("concrete_block","Бетон","Concrete"),
+                    new TextureInfo("block/concrete/0"),
+                    new BlockInfo(RE.MAT_CONCRETE))
     ));
     public static final List<STItem> ITEMS = new ArrayList<>(Arrays.asList(
-            new STItem(new ID_R_E("test","предмет говна","shit item"))
+            new STItem(new ID_R_E("test","Тестовый предмет","Test item"))
     ));
 
     /*======================================================================*/

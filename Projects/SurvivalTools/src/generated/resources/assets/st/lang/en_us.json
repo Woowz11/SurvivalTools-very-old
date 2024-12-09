@@ -1,5 +1,6 @@
 {
+  "block.st.concrete_block": "Concrete",
   "block.st.debug_notfound": "Block not found!",
-  "block.st.test_block": "studpi blick",
-  "item.st.test": "shit item"
+  "block.st.test_block": "Test block",
+  "item.st.test": "Test item"
 }

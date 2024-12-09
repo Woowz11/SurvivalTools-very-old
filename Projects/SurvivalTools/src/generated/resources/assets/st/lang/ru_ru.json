@@ -1,5 +1,6 @@
 {
+  "block.st.concrete_block": "Бетон",
   "block.st.debug_notfound": "Не найденный блок!",
-  "block.st.test_block": "блок тупицы",
-  "item.st.test": "предмет говна"
+  "block.st.test_block": "Тестовый блок",
+  "item.st.test": "Тестовый предмет"
 }

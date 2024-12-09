@@ -19,7 +19,11 @@ public class MBLOCKS {
     public static void REGISTER(IEventBus bus){BLOCKS.register(bus);}
 
     public static void REGISTERBLOCK(STBlock info){
-        Resources.REGISTERED_BLOCKS.put(info.getID(),MBLOCKS.Register_DefaultBlock(info.Name,()->new Block(BlockBehaviour.Properties.of())));
+        BlockBehaviour.Properties BB = BlockBehaviour.Properties.of();
+        if(info.ThatDebug){
+            BB.strength(-1, 3600000);
+        }
+        Resources.REGISTERED_BLOCKS.put(info.getID(),MBLOCKS.Register_DefaultBlock(info.Name,()->new Block(BB)));
     }
 
     /*======================================================================*/
