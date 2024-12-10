@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/st_slab_front",
+  "textures": {
+    "all": "st:block/debug/new"
+  }
+}

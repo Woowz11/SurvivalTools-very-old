@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/st_slab_left",
+  "textures": {
+    "all": "st:block/concrete/0"
+  }
+}

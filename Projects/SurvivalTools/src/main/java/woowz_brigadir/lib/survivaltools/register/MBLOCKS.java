@@ -1,7 +1,6 @@
 package woowz_brigadir.lib.survivaltools.register;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
@@ -9,6 +8,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import woowz_brigadir.lib.survivaltools.Base;
 import woowz_brigadir.lib.survivaltools.Resources;
+import woowz_brigadir.lib.survivaltools.customblock.STSlabBlock;
 import woowz_brigadir.lib.survivaltools.customcomponents.BlockInfo;
 import woowz_brigadir.lib.survivaltools.customcomponents.ID_R_E;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STBlock;
@@ -21,9 +21,6 @@ public class MBLOCKS {
 
     public static void REGISTERBLOCK(STBlock info){
         BlockBehaviour.Properties BB = BlockBehaviour.Properties.of();
-        if(info.ThatDebug){
-            BB.strength(-1, 3600000);
-        }
         Resources.REGISTERED_BLOCKS.put(info.getID(),Register_DefaultBlock(info.Name,BB));
 
         if(info.Info!=null) {
@@ -44,7 +41,7 @@ public class MBLOCKS {
 
     /* Регистрация полублока блока */
     public static RegistryObject<Block> Register_SlabBlock(ID_R_E name, BlockBehaviour.Properties sup){
-        return Register_TBlock(name,()->new SlabBlock(sup));
+        return Register_TBlock(name,()->new STSlabBlock(sup));
     }
 
     /* Регистрация блока */

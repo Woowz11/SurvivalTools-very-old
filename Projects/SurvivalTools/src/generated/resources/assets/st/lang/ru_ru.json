@@ -3,5 +3,6 @@
   "block.st.concrete_block_slab": "Бетон (плита)",
   "block.st.debug_notfound": "Не найденный блок!",
   "block.st.debug_test_block": "Тестовый блок",
+  "block.st.debug_test_block_slab": "Тестовый блок (плита)",
   "item.st.debug_test": "Тестовый предмет"
 }

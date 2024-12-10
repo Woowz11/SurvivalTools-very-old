@@ -3,5 +3,6 @@
   "block.st.concrete_block_slab": "Concrete (slab)",
   "block.st.debug_notfound": "Block not found!",
   "block.st.debug_test_block": "Test block",
+  "block.st.debug_test_block_slab": "Test block (slab)",
   "item.st.debug_test": "Test item"
 }

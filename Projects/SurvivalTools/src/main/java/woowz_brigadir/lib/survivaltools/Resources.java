@@ -29,7 +29,8 @@ public class Resources {
             /* Отладочные блоки */
             new STBlock(new ID_R_E("debug_notfound","Не найденный блок!","Block not found!"),
                     new TextureInfo("block/debug/notfound")),
-            new STBlock(new ID_R_E("debug_test_block","Тестовый блок","Test block")),
+            new STBlock(new ID_R_E("debug_test_block","Тестовый блок","Test block"),
+                    new BlockInfo(null, new BlockExtraBlocks(true))),
 
             /* Строительные блоки */
             new STBlock(new ID_R_E("concrete_block","Бетон","Concrete"),

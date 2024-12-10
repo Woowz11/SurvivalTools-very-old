@@ -24,11 +24,10 @@ public class MDataGenerator {
         DG.addProvider(event.includeClient(), new MLanguageProvider(PO,false));
         DG.addProvider(event.includeClient(), new MLanguageProvider(PO,true));
 
-        /* Генерация моделек */
-        DG.addProvider(event.includeClient(),new MBlockModelProvider(PO,EFH));
-        DG.addProvider(event.includeClient(),new MItemModelProvider(PO,EFH));
-
-        /* Генерация blockstates */
+        /* Генерация blockstates и моделей блоков */
         DG.addProvider(event.includeClient(),new MBlockStateProvider(PO,EFH));
+
+        /* Генерация моделей предметов */
+        DG.addProvider(event.includeClient(),new MItemModelProvider(PO,EFH));
     }
 }

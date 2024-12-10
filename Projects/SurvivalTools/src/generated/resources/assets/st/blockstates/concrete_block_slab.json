@@ -1,10 +1,19 @@
 {
   "variants": {
+    "type=back": {
+      "model": "st:block/concrete_block_slab_back"
+    },
     "type=bottom": {
       "model": "st:block/concrete_block_slab"
     },
-    "type=double": {
-      "model": "st:block/concrete_block"
+    "type=front": {
+      "model": "st:block/concrete_block_slab_front"
+    },
+    "type=left": {
+      "model": "st:block/concrete_block_slab_left"
+    },
+    "type=right": {
+      "model": "st:block/concrete_block_slab_right"
     },
     "type=top": {
       "model": "st:block/concrete_block_slab_top"
