@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/st_slab_back",
+  "parent": "minecraft:block/st_slab_side",
   "textures": {
     "all": "st:block/concrete/0"
   }

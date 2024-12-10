@@ -1,9 +1,11 @@
 {
   "block.st.concrete_block": "Бетон",
   "block.st.concrete_block_slab": "Бетон (плита)",
+  "block.st.concrete_block_stairs": "Бетон (ступеньки)",
   "block.st.debug_notfound": "Не найденный блок!",
   "block.st.debug_notfound.tooltip": "Этот блок заменяет блоки ID которых не были найдены на карте!",
   "block.st.debug_test_block": "Тестовый блок",
   "block.st.debug_test_block_slab": "Тестовый блок (плита)",
+  "block.st.debug_test_block_stairs": "Тестовый блок (ступеньки)",
   "item.st.debug_test": "Тестовый предмет"
 }

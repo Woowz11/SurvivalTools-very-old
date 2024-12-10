@@ -32,6 +32,9 @@ public class Categories {
             STBlock info = Resources.BLOCKS_INFO.get(ID);
             if(info.BInfo!=null){
                 BlockInfo i = info.BInfo;
+                if(i.ExtraBlocks.CreateStairs){
+                    ADD(category,ID+"_stairs");
+                }
                 if(i.ExtraBlocks.CreateSlab){
                     ADD(category,ID+"_slab");
                 }

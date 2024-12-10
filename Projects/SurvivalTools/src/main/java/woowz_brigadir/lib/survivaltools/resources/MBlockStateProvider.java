@@ -1,6 +1,5 @@
 package woowz_brigadir.lib.survivaltools.resources;
 
-import com.mojang.logging.LogUtils;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
@@ -10,8 +9,10 @@ import net.minecraftforge.client.model.generators.ModelFile;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import woowz_brigadir.lib.survivaltools.Base;
 import woowz_brigadir.lib.survivaltools.Resources;
-import woowz_brigadir.lib.survivaltools.blockstateproperties.STSlabType;
+import woowz_brigadir.lib.survivaltools.blockstateproperties.STBlockDirection;
+import woowz_brigadir.lib.survivaltools.blockstateproperties.STBlockDirectionRotation;
 import woowz_brigadir.lib.survivaltools.custom.block.STSlabBlock;
+import woowz_brigadir.lib.survivaltools.custom.block.STStairsBlock;
 import woowz_brigadir.lib.survivaltools.customcomponents.BlockInfo;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STBlock;
 
@@ -39,13 +40,12 @@ public class MBlockStateProvider extends BlockStateProvider {
         if(info.BInfo!=null) {
             BlockInfo i = info.BInfo;
             if (i.ExtraBlocks.CreateSlab){
-                String id = info.getID()+"_slab";
-                MODEL_SingleTexture(id            , ResourceLocation.withDefaultNamespace("block/st_slab"      ),"all",T);
-                MODEL_SingleTexture(id+"_top"  , ResourceLocation.withDefaultNamespace("block/st_slab_top"  ),"all",T);
-                MODEL_SingleTexture(id+"_front", ResourceLocation.withDefaultNamespace("block/st_slab_front"),"all",T);
-                MODEL_SingleTexture(id+"_back" , ResourceLocation.withDefaultNamespace("block/st_slab_back" ),"all",T);
-                MODEL_SingleTexture(id+"_right", ResourceLocation.withDefaultNamespace("block/st_slab_right"),"all",T);
-                MODEL_SingleTexture(id+"_left" , ResourceLocation.withDefaultNamespace("block/st_slab_left" ),"all",T);
+                MODEL_SingleTexture(info.getID()+"_slab"     , ResourceLocation.withDefaultNamespace("block/st_slab"     ),"all",T);
+                MODEL_SingleTexture(info.getID()+"_slab_side", ResourceLocation.withDefaultNamespace("block/st_slab_side"),"all",T);
+            }
+            if (i.ExtraBlocks.CreateSlab) {
+                MODEL_SingleTexture(info.getID()+"_stairs",ResourceLocation.withDefaultNamespace("block/st_stairs"),"all",T);
+                MODEL_SingleTexture(info.getID()+"_stairs_side",ResourceLocation.withDefaultNamespace("block/st_stairs_side"),"all",T);
             }
         }
     }
@@ -62,13 +62,33 @@ public class MBlockStateProvider extends BlockStateProvider {
             BlockInfo i = info.BInfo;
             if (i.ExtraBlocks.CreateSlab){
                 String id = info.getID()+"_slab";
+                ModelFile MF_Slab     = GetModel(id);
+                ModelFile MF_SlabSide = GetModel(id+"_side");
                 this.getVariantBuilder(getBlock(id))
-                        .partialState().with(STSlabBlock.TYPE, STSlabType.BOTTOM).modelForState().modelFile(GetModel(id)).addModel()
-                        .partialState().with(STSlabBlock.TYPE, STSlabType.TOP   ).modelForState().modelFile(GetModel(id+"_top"   )).addModel()
-                        .partialState().with(STSlabBlock.TYPE, STSlabType.FRONT ).modelForState().modelFile(GetModel(id+"_front" )).addModel()
-                        .partialState().with(STSlabBlock.TYPE, STSlabType.BACK  ).modelForState().modelFile(GetModel(id+"_back"  )).addModel()
-                        .partialState().with(STSlabBlock.TYPE, STSlabType.RIGHT ).modelForState().modelFile(GetModel(id+"_right" )).addModel()
-                        .partialState().with(STSlabBlock.TYPE, STSlabType.LEFT  ).modelForState().modelFile(GetModel(id+"_left"  )).addModel();
+                        .partialState().with(STSlabBlock.TYPE, STBlockDirection.BOTTOM).modelForState().modelFile(MF_Slab    ).uvLock(true).addModel()
+                        .partialState().with(STSlabBlock.TYPE, STBlockDirection.TOP   ).modelForState().modelFile(MF_Slab    ).uvLock(true).rotationX(180).addModel()
+                        .partialState().with(STSlabBlock.TYPE, STBlockDirection.RIGHT ).modelForState().modelFile(MF_SlabSide).uvLock(true).rotationY(270).addModel()
+                        .partialState().with(STSlabBlock.TYPE, STBlockDirection.LEFT  ).modelForState().modelFile(MF_SlabSide).uvLock(true).rotationY(90 ).addModel()
+                        .partialState().with(STSlabBlock.TYPE, STBlockDirection.FRONT ).modelForState().modelFile(MF_SlabSide).uvLock(true).rotationY(180).addModel()
+                        .partialState().with(STSlabBlock.TYPE, STBlockDirection.BACK  ).modelForState().modelFile(MF_SlabSide).uvLock(true).addModel();
+            }
+            if (i.ExtraBlocks.CreateStairs){
+                String id = info.getID()+"_stairs";
+                ModelFile MF_Stairs     = GetModel(id);
+                ModelFile MF_StairsSide = GetModel(id+"_side");
+                this.getVariantBuilder(getBlock(id))
+                        .partialState().with(STStairsBlock.TYPE, STBlockDirectionRotation.BOTTOM_B).modelForState().modelFile(MF_Stairs    ).uvLock(true).addModel()
+                        .partialState().with(STStairsBlock.TYPE, STBlockDirectionRotation.BOTTOM_F).modelForState().modelFile(MF_Stairs    ).uvLock(true).rotationY(180).addModel()
+                        .partialState().with(STStairsBlock.TYPE, STBlockDirectionRotation.BOTTOM_R).modelForState().modelFile(MF_Stairs    ).uvLock(true).rotationY(270).addModel()
+                        .partialState().with(STStairsBlock.TYPE, STBlockDirectionRotation.BOTTOM_L).modelForState().modelFile(MF_Stairs    ).uvLock(true).rotationY(90 ).addModel()
+                        .partialState().with(STStairsBlock.TYPE, STBlockDirectionRotation.TOP_B   ).modelForState().modelFile(MF_Stairs    ).uvLock(true).rotationX(180).rotationY(180).addModel()
+                        .partialState().with(STStairsBlock.TYPE, STBlockDirectionRotation.TOP_F   ).modelForState().modelFile(MF_Stairs    ).uvLock(true).rotationX(180).addModel()
+                        .partialState().with(STStairsBlock.TYPE, STBlockDirectionRotation.TOP_R   ).modelForState().modelFile(MF_Stairs    ).uvLock(true).rotationX(180).rotationY(90 ).addModel()
+                        .partialState().with(STStairsBlock.TYPE, STBlockDirectionRotation.TOP_L   ).modelForState().modelFile(MF_Stairs    ).uvLock(true).rotationX(180).rotationY(270).addModel()
+                        .partialState().with(STStairsBlock.TYPE, STBlockDirectionRotation.RIGHT   ).modelForState().modelFile(MF_StairsSide).uvLock(true).addModel()
+                        .partialState().with(STStairsBlock.TYPE, STBlockDirectionRotation.LEFT    ).modelForState().modelFile(MF_StairsSide).uvLock(true).rotationY(180).addModel()
+                        .partialState().with(STStairsBlock.TYPE, STBlockDirectionRotation.FRONT   ).modelForState().modelFile(MF_StairsSide).uvLock(true).rotationY(270).addModel()
+                        .partialState().with(STStairsBlock.TYPE, STBlockDirectionRotation.BACK    ).modelForState().modelFile(MF_StairsSide).uvLock(true).rotationY(90 ).addModel();
             }
         }
     }

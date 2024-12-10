@@ -1,9 +1,11 @@
 {
   "block.st.concrete_block": "Concrete",
   "block.st.concrete_block_slab": "Concrete (slab)",
+  "block.st.concrete_block_stairs": "Concrete (stairs)",
   "block.st.debug_notfound": "Block not Found!",
   "block.st.debug_notfound.tooltip": "This block replaces blocks whose ID were not found on the map!",
   "block.st.debug_test_block": "Test Block",
   "block.st.debug_test_block_slab": "Test Block (slab)",
+  "block.st.debug_test_block_stairs": "Test Block (stairs)",
   "item.st.debug_test": "Test Item"
 }

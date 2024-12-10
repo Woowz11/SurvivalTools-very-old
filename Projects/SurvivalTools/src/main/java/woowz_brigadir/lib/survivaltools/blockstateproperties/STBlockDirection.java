@@ -2,7 +2,7 @@ package woowz_brigadir.lib.survivaltools.blockstateproperties;
 
 import net.minecraft.util.StringRepresentable;
 
-public enum STSlabType implements StringRepresentable {
+public enum STBlockDirection implements StringRepresentable {
     TOP("top"),
     BOTTOM("bottom"),
     RIGHT("right"),
@@ -12,7 +12,7 @@ public enum STSlabType implements StringRepresentable {
 
     private final String name;
 
-    private STSlabType(final String str) {
+    private STBlockDirection(final String str) {
         this.name = str;
     }
 

@@ -27,6 +27,9 @@ public class MItemModelProvider extends ItemModelProvider {
                 if (i.ExtraBlocks.CreateSlab){
                     this.withExistingParent(info.getID()+"_slab",ResourceLocation.fromNamespaceAndPath(Base.ModID,"block/"+info.getID()+"_slab"));
                 }
+                if (i.ExtraBlocks.CreateStairs){
+                    this.withExistingParent(info.getID()+"_stairs",ResourceLocation.fromNamespaceAndPath(Base.ModID,"block/"+info.getID()+"_stairs"));
+                }
             }
         });
     }

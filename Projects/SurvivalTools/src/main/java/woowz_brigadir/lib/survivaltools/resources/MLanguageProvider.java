@@ -37,6 +37,9 @@ public class MLanguageProvider extends LanguageProvider implements IConditionBui
                 if (i.ExtraBlocks.CreateSlab){
                     this.add("block."+MID+"."+info.getID()+"_slab",ThatRussian?info.Name.Rus+" (плита)":info.Name.Eng+" (slab)");
                 }
+                if (i.ExtraBlocks.CreateStairs){
+                    this.add("block."+MID+"."+info.getID()+"_stairs",ThatRussian?info.Name.Rus+" (ступеньки)":info.Name.Eng+" (stairs)");
+                }
             }
             addTranslationsForItemInfo(info.getID(),info.IInfo,true);
         });

@@ -9,6 +9,7 @@ import net.minecraftforge.registries.RegistryObject;
 import woowz_brigadir.lib.survivaltools.Base;
 import woowz_brigadir.lib.survivaltools.Resources;
 import woowz_brigadir.lib.survivaltools.custom.block.STSlabBlock;
+import woowz_brigadir.lib.survivaltools.custom.block.STStairsBlock;
 import woowz_brigadir.lib.survivaltools.customcomponents.BlockInfo;
 import woowz_brigadir.lib.survivaltools.customcomponents.ID_R_E;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STBlock;
@@ -26,8 +27,12 @@ public class MBLOCKS {
         if(info.BInfo!=null) {
             BlockInfo i = info.BInfo;
             if (i.ExtraBlocks.CreateSlab) {
-                ID_R_E slab_name = info.Name.cloneWithoutLang(info.getID() + "_slab");
-                Resources.REGISTERED_BLOCKS.put(slab_name.ID, Register_SlabBlock(slab_name, BB,info));
+                ID_R_E name = info.Name.cloneWithoutLang(info.getID() + "_slab");
+                Resources.REGISTERED_BLOCKS.put(name.ID, Register_SlabBlock(name, BB,info));
+            }
+            if (i.ExtraBlocks.CreateStairs) {
+                ID_R_E name = info.Name.cloneWithoutLang(info.getID() + "_stairs");
+                Resources.REGISTERED_BLOCKS.put(name.ID, Register_StairsBlock(name, BB,info));
             }
         }
     }
@@ -42,6 +47,11 @@ public class MBLOCKS {
     /* Регистрация полублока блока */
     public static RegistryObject<Block> Register_SlabBlock(ID_R_E name, BlockBehaviour.Properties sup, STBlock info){
         return Register_TBlock(name,()->new STSlabBlock(sup),info);
+    }
+
+    /* Регистрация ступенек */
+    public static RegistryObject<Block> Register_StairsBlock(ID_R_E name, BlockBehaviour.Properties sup, STBlock info){
+        return Register_TBlock(name,()->new STStairsBlock(sup),info);
     }
 
     /* Регистрация блока */

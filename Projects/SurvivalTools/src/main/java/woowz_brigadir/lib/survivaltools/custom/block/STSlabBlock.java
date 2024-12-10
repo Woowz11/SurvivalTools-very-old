@@ -10,7 +10,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -21,13 +20,13 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import woowz_brigadir.lib.survivaltools.blockstateproperties.STSlabType;
+import woowz_brigadir.lib.survivaltools.blockstateproperties.STBlockDirection;
 
 import javax.annotation.Nullable;
 
 public class STSlabBlock extends Block implements SimpleWaterloggedBlock {
-    public static final MapCodec<SlabBlock> CODEC = simpleCodec(SlabBlock::new);
-    public static final EnumProperty<STSlabType> TYPE;
+    public static final MapCodec<STSlabBlock> CODEC = simpleCodec(STSlabBlock::new);
+    public static final EnumProperty<STBlockDirection> TYPE;
     public static final BooleanProperty WATERLOGGED;
     protected static final VoxelShape BOTTOM_COLLISION;
     protected static final VoxelShape TOP_COLLISION;
@@ -36,13 +35,13 @@ public class STSlabBlock extends Block implements SimpleWaterloggedBlock {
     protected static final VoxelShape FRONT_COLLISION;
     protected static final VoxelShape BACK_COLLISION;
 
-    public MapCodec<? extends SlabBlock> codec() {
+    public MapCodec<? extends STSlabBlock> codec() {
         return CODEC;
     }
 
     public STSlabBlock(BlockBehaviour.Properties BBP) {
         super(BBP);
-        this.registerDefaultState((BlockState) ((BlockState) this.defaultBlockState().setValue(TYPE, STSlabType.BOTTOM)).setValue(WATERLOGGED, false));
+        this.registerDefaultState((BlockState) ((BlockState) this.defaultBlockState().setValue(TYPE, STBlockDirection.BOTTOM)).setValue(WATERLOGGED, false));
     }
 
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> sd) {
@@ -50,7 +49,7 @@ public class STSlabBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     protected VoxelShape getShape(BlockState state, BlockGetter bg, BlockPos pos, CollisionContext colcon) {
-        STSlabType st = (STSlabType)state.getValue(TYPE);
+        STBlockDirection st = (STBlockDirection)state.getValue(TYPE);
         switch (st) {
             case TOP -> {
                 return TOP_COLLISION;
@@ -77,27 +76,27 @@ public class STSlabBlock extends Block implements SimpleWaterloggedBlock {
     public BlockState getStateForPlacement(BlockPlaceContext bpc) {
         BlockPos pos = bpc.getClickedPos();
         FluidState fs = bpc.getLevel().getFluidState(pos);
-        BlockState bs = (BlockState) ((BlockState) this.defaultBlockState().setValue(TYPE, STSlabType.BOTTOM)).setValue(WATERLOGGED, fs.getType() == Fluids.WATER);
+        BlockState bs = (BlockState) ((BlockState) this.defaultBlockState().setValue(TYPE, STBlockDirection.BOTTOM)).setValue(WATERLOGGED, fs.getType() == Fluids.WATER);
         Direction dir = bpc.getClickedFace();
         BlockState result = null;
         switch (dir){
             case Direction.DOWN:
-                result = (BlockState) bs.setValue(TYPE, STSlabType.TOP);
+                result = (BlockState) bs.setValue(TYPE, STBlockDirection.TOP);
                 break;
             case Direction.UP:
-                result = (BlockState) bs.setValue(TYPE, STSlabType.BOTTOM);
+                result = (BlockState) bs.setValue(TYPE, STBlockDirection.BOTTOM);
                 break;
             case Direction.NORTH:
-                result = (BlockState) bs.setValue(TYPE, STSlabType.BACK);
+                result = (BlockState) bs.setValue(TYPE, STBlockDirection.BACK);
                 break;
             case Direction.SOUTH:
-                result = (BlockState) bs.setValue(TYPE, STSlabType.FRONT);
+                result = (BlockState) bs.setValue(TYPE, STBlockDirection.FRONT);
                 break;
             case Direction.EAST:
-                result = (BlockState) bs.setValue(TYPE, STSlabType.LEFT);
+                result = (BlockState) bs.setValue(TYPE, STBlockDirection.LEFT);
                 break;
             case Direction.WEST:
-                result = (BlockState) bs.setValue(TYPE, STSlabType.RIGHT);
+                result = (BlockState) bs.setValue(TYPE, STBlockDirection.RIGHT);
                 break;
         }
         return result;
@@ -141,7 +140,7 @@ public class STSlabBlock extends Block implements SimpleWaterloggedBlock {
     }
 
     static {
-        TYPE = EnumProperty.create("type", STSlabType.class);;
+        TYPE = EnumProperty.create("type", STBlockDirection.class);;
         WATERLOGGED = BlockStateProperties.WATERLOGGED;
         BOTTOM_COLLISION = Block.box(0.0, 0.0, 0.0, 16.0, 8.0 , 16.0);
         TOP_COLLISION    = Block.box(0.0, 8.0, 0.0, 16.0, 16.0, 16.0);
