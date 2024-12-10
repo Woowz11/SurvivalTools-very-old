@@ -30,8 +30,8 @@ public class Categories {
 
         if(Resources.BLOCKS_INFO.get(ID)!=null){
             STBlock info = Resources.BLOCKS_INFO.get(ID);
-            if(info.Info!=null){
-                BlockInfo i = info.Info;
+            if(info.BInfo!=null){
+                BlockInfo i = info.BInfo;
                 if(i.ExtraBlocks.CreateSlab){
                     ADD(category,ID+"_slab");
                 }

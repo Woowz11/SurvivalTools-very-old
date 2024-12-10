@@ -11,7 +11,7 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 import woowz_brigadir.lib.survivaltools.Base;
 import woowz_brigadir.lib.survivaltools.Resources;
 import woowz_brigadir.lib.survivaltools.blockstateproperties.STSlabType;
-import woowz_brigadir.lib.survivaltools.customblock.STSlabBlock;
+import woowz_brigadir.lib.survivaltools.custom.block.STSlabBlock;
 import woowz_brigadir.lib.survivaltools.customcomponents.BlockInfo;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STBlock;
 
@@ -30,15 +30,14 @@ public class MBlockStateProvider extends BlockStateProvider {
     public static Map<String, ModelBuilder<?>> CustomModels = new HashMap<>();
 
     public void MODEL_SingleTexture(String ID, ResourceLocation RL, String TK, ResourceLocation T){
-        LogUtils.getLogger().info("REGISTER MODEL "+ID);
         CustomModels.put(ID,this.models().singleTexture(ID,RL,TK,T));
     }
 
     public void REGISTERMODEL(STBlock info){
         ResourceLocation T = ResourceLocation.fromNamespaceAndPath(Base.ModID,info.Texture.Base);
         MODEL_SingleTexture(info.getID(), ResourceLocation.withDefaultNamespace("block/cube_all"),"all",T);
-        if(info.Info!=null) {
-            BlockInfo i = info.Info;
+        if(info.BInfo!=null) {
+            BlockInfo i = info.BInfo;
             if (i.ExtraBlocks.CreateSlab){
                 String id = info.getID()+"_slab";
                 MODEL_SingleTexture(id            , ResourceLocation.withDefaultNamespace("block/st_slab"      ),"all",T);
@@ -59,8 +58,8 @@ public class MBlockStateProvider extends BlockStateProvider {
 
     public void REGISTERBS(STBlock info){
         this.simpleBlock(getBlock(info.getID()),GetModel(info.getID()));
-        if(info.Info!=null) {
-            BlockInfo i = info.Info;
+        if(info.BInfo!=null) {
+            BlockInfo i = info.BInfo;
             if (i.ExtraBlocks.CreateSlab){
                 String id = info.getID()+"_slab";
                 this.getVariantBuilder(getBlock(id))

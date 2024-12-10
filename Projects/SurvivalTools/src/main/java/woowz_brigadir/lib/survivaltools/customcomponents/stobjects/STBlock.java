@@ -1,25 +1,28 @@
 package woowz_brigadir.lib.survivaltools.customcomponents.stobjects;
 
-import woowz_brigadir.lib.survivaltools.RE;
 import woowz_brigadir.lib.survivaltools.customcomponents.BlockInfo;
 import woowz_brigadir.lib.survivaltools.customcomponents.ID_R_E;
+import woowz_brigadir.lib.survivaltools.customcomponents.ItemInfo;
 import woowz_brigadir.lib.survivaltools.customcomponents.TextureInfo;
 
-public class STBlock extends STObject {
-    public final BlockInfo Info;
+public class STBlock extends STItem {
+    public final BlockInfo BInfo;
 
     private static final String BaseTexturePosition = "block/debug/new";
 
+    public STBlock(ID_R_E name, TextureInfo texture, BlockInfo info, ItemInfo iinfo){
+        super(name,texture==null?new TextureInfo(BaseTexturePosition):texture,iinfo); BInfo = (info==null?new BlockInfo(null):info);
+    }
     public STBlock(ID_R_E name, TextureInfo texture, BlockInfo info){
-        super(name,texture); Info = info;
+        this(name,texture,info,null);
     }
     public STBlock(ID_R_E name, BlockInfo info){
-        super(name,new TextureInfo(BaseTexturePosition)); Info = info;
+        this(name,null,info,null);
     }
     public STBlock(ID_R_E name, TextureInfo texture){
-        super(name,texture); Info = new BlockInfo(null);
+        this(name,texture,null,null);
     }
     public STBlock(ID_R_E name){
-        super(name,new TextureInfo(BaseTexturePosition)); Info = new BlockInfo(null);
+        this(name,null,null,null);
     }
 }

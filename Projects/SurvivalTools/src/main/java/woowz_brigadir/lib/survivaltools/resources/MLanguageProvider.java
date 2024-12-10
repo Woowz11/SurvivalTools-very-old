@@ -6,6 +6,7 @@ import net.minecraftforge.common.data.LanguageProvider;
 import woowz_brigadir.lib.survivaltools.Base;
 import woowz_brigadir.lib.survivaltools.Resources;
 import woowz_brigadir.lib.survivaltools.customcomponents.BlockInfo;
+import woowz_brigadir.lib.survivaltools.customcomponents.ItemInfo;
 
 public class MLanguageProvider extends LanguageProvider implements IConditionBuilder {
     public final boolean ThatRussian;
@@ -14,21 +15,30 @@ public class MLanguageProvider extends LanguageProvider implements IConditionBui
         ThatRussian = thatrussian;
     }
 
+    private void addTranslationsForItemInfo(String ID,ItemInfo info,boolean ThatBlock){
+        String id = (ThatBlock?"block":"item")+"."+Base.ModID+"."+ID;
+        if(info.Tooltip.RusToolTip!="") {
+            this.add(id + ".tooltip", ThatRussian?info.Tooltip.RusToolTip:info.Tooltip.EngToolTip);
+        }
+    }
+
     @Override
     protected void addTranslations() {
         String MID = Base.ModID;
         Resources.ITEMS.forEach(info -> {
             this.add("item."+MID+"."+info.getID(),ThatRussian?info.Name.Rus:info.Name.Eng);
+            addTranslationsForItemInfo(info.getID(),info.IInfo,false);
         });
 
         Resources.BLOCKS.forEach(info -> {
             this.add("block."+MID+"."+info.getID(),ThatRussian?info.Name.Rus:info.Name.Eng);
-            if(info.Info!=null) {
-                BlockInfo i = info.Info;
+            if(info.BInfo!=null) {
+                BlockInfo i = info.BInfo;
                 if (i.ExtraBlocks.CreateSlab){
                     this.add("block."+MID+"."+info.getID()+"_slab",ThatRussian?info.Name.Rus+" (плита)":info.Name.Eng+" (slab)");
                 }
             }
+            addTranslationsForItemInfo(info.getID(),info.IInfo,true);
         });
     }
 }

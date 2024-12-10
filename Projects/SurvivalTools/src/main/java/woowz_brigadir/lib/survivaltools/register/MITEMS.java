@@ -9,7 +9,10 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import woowz_brigadir.lib.survivaltools.Base;
 import woowz_brigadir.lib.survivaltools.Resources;
+import woowz_brigadir.lib.survivaltools.custom.item.STCustomItem;
+import woowz_brigadir.lib.survivaltools.custom.item.STCustomItemBlock;
 import woowz_brigadir.lib.survivaltools.customcomponents.ID_R_E;
+import woowz_brigadir.lib.survivaltools.customcomponents.ItemInfo;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STItem;
 
 import java.util.function.Supplier;
@@ -19,7 +22,7 @@ public class MITEMS {
     public static void REGISTER(IEventBus bus){ITEMS.register(bus);}
 
     public static void REGISTERITEM(STItem info){
-        Resources.REGISTERED_ITEMS.put(info.getID(),MITEMS.Register_DefaultItem(info.Name,()->new Item(new Item.Properties())));
+        Resources.REGISTERED_ITEMS.put(info.getID(),MITEMS.Register_DefaultItem(info.Name,()->new STCustomItem(info.getID(), new Item.Properties(),info.IInfo)));
     }
 
     /*======================================================================*/
@@ -30,7 +33,7 @@ public class MITEMS {
     }
 
     /* Регистрация блочного предмета */
-    public static <T extends Block> void Register_Block(ID_R_E name, RegistryObject<T> block){
-        Resources.REGISTERED_ITEMS.put(name.ID,MITEMS.Register_DefaultItem(name,()->new BlockItem(block.get(),new Item.Properties())));
+    public static <T extends Block> void Register_Block(ID_R_E name, RegistryObject<T> block, ItemInfo info){
+        Resources.REGISTERED_ITEMS.put(name.ID,MITEMS.Register_DefaultItem(name,()->new STCustomItemBlock(name.ID,block.get(),new Item.Properties(),info)));
     }
 }

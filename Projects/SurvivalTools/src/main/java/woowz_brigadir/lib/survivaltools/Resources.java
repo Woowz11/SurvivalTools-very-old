@@ -4,10 +4,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.RegistryObject;
-import woowz_brigadir.lib.survivaltools.customcomponents.BlockExtraBlocks;
-import woowz_brigadir.lib.survivaltools.customcomponents.BlockInfo;
-import woowz_brigadir.lib.survivaltools.customcomponents.ID_R_E;
-import woowz_brigadir.lib.survivaltools.customcomponents.TextureInfo;
+import woowz_brigadir.lib.survivaltools.customcomponents.*;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STBlock;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STItem;
 import woowz_brigadir.lib.survivaltools.register.MBLOCKS;
@@ -26,19 +23,27 @@ public class Resources {
     */
 
     public static final List<STBlock> BLOCKS = new ArrayList<>(Arrays.asList(
+
             /* Отладочные блоки */
-            new STBlock(new ID_R_E("debug_notfound","Не найденный блок!","Block not found!"),
-                    new TextureInfo("block/debug/notfound")),
-            new STBlock(new ID_R_E("debug_test_block","Тестовый блок","Test block"),
+            new STBlock(new ID_R_E("debug_notfound","Не найденный блок!","Block not Found!"),
+                    new TextureInfo("block/debug/notfound"),
+                    null,
+                    new ItemInfo(new ItemTooltip("Этот блок заменяет блоки ID которых не были найдены на карте!","This block replaces blocks whose ID were not found on the map!"))),
+
+            new STBlock(new ID_R_E("debug_test_block","Тестовый блок","Test Block"),
                     new BlockInfo(null, new BlockExtraBlocks(true))),
 
             /* Строительные блоки */
             new STBlock(new ID_R_E("concrete_block","Бетон","Concrete"),
                     new TextureInfo("block/concrete/0"),
                     new BlockInfo(RE.MAT_CONCRETE, new BlockExtraBlocks(true)))
+
     ));
+
     public static final List<STItem> ITEMS = new ArrayList<>(Arrays.asList(
-            new STItem(new ID_R_E("debug_test","Тестовый предмет","Test item"))
+
+            new STItem(new ID_R_E("debug_test","Тестовый предмет","Test Item"))
+
     ));
 
     /*======================================================================*/

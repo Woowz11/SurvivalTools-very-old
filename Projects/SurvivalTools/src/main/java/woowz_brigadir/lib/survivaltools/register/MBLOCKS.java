@@ -8,7 +8,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import woowz_brigadir.lib.survivaltools.Base;
 import woowz_brigadir.lib.survivaltools.Resources;
-import woowz_brigadir.lib.survivaltools.customblock.STSlabBlock;
+import woowz_brigadir.lib.survivaltools.custom.block.STSlabBlock;
 import woowz_brigadir.lib.survivaltools.customcomponents.BlockInfo;
 import woowz_brigadir.lib.survivaltools.customcomponents.ID_R_E;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STBlock;
@@ -21,13 +21,13 @@ public class MBLOCKS {
 
     public static void REGISTERBLOCK(STBlock info){
         BlockBehaviour.Properties BB = BlockBehaviour.Properties.of();
-        Resources.REGISTERED_BLOCKS.put(info.getID(),Register_DefaultBlock(info.Name,BB));
+        Resources.REGISTERED_BLOCKS.put(info.getID(),Register_DefaultBlock(info.Name,BB,info));
 
-        if(info.Info!=null) {
-            BlockInfo i = info.Info;
+        if(info.BInfo!=null) {
+            BlockInfo i = info.BInfo;
             if (i.ExtraBlocks.CreateSlab) {
                 ID_R_E slab_name = info.Name.cloneWithoutLang(info.getID() + "_slab");
-                Resources.REGISTERED_BLOCKS.put(slab_name.ID, Register_SlabBlock(slab_name, BB));
+                Resources.REGISTERED_BLOCKS.put(slab_name.ID, Register_SlabBlock(slab_name, BB,info));
             }
         }
     }
@@ -35,20 +35,20 @@ public class MBLOCKS {
     /*======================================================================*/
 
     /* Регистрация обычного блока */
-    public static RegistryObject<Block> Register_DefaultBlock(ID_R_E name, BlockBehaviour.Properties sup){
-        return Register_TBlock(name,()->new Block(sup));
+    public static RegistryObject<Block> Register_DefaultBlock(ID_R_E name, BlockBehaviour.Properties sup, STBlock info){
+        return Register_TBlock(name,()->new Block(sup),info);
     }
 
     /* Регистрация полублока блока */
-    public static RegistryObject<Block> Register_SlabBlock(ID_R_E name, BlockBehaviour.Properties sup){
-        return Register_TBlock(name,()->new STSlabBlock(sup));
+    public static RegistryObject<Block> Register_SlabBlock(ID_R_E name, BlockBehaviour.Properties sup, STBlock info){
+        return Register_TBlock(name,()->new STSlabBlock(sup),info);
     }
 
     /* Регистрация блока */
-    public static <T extends Block> RegistryObject<T> Register_TBlock(ID_R_E name, Supplier<T> sup){
+    public static <T extends Block> RegistryObject<T> Register_TBlock(ID_R_E name, Supplier<T> sup, STBlock info){
         String ID = name.ID;
         RegistryObject<T> result = BLOCKS.register(ID,sup);
-        MITEMS.Register_Block(name,result);
+        MITEMS.Register_Block(name,result,info.IInfo);
         return result;
     }
 }

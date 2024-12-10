@@ -1,4 +1,4 @@
-package woowz_brigadir.lib.survivaltools.customblock;
+package woowz_brigadir.lib.survivaltools.custom.block;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
