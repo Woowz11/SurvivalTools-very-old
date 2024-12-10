@@ -19,6 +19,7 @@ public class STComDimension {
     public static Consumer<CommandDispatcher<CommandSourceStack>> register = dispatcher -> {
         dispatcher.register(
                 Commands.literal("dimension")
+                        .requires(source -> source.hasPermission(3))
                         .then(Commands.argument("dimension", DimensionArgument.dimension())
                                 .executes(STComDimension::execute)
                         )
@@ -41,7 +42,8 @@ public class STComDimension {
         Minecraft.getInstance().player.connection.sendCommand("execute in "+targetDimension.location().toString()+" run tp @s ~ ~ ~");
 
         s.sendSuccess(() -> {
-            return STText.From("commands.st.dimension","{dimension}",targetDimension.location().toString());
+            return STText.Edit(STText.From("commands.st.dimension","{dimension}",targetDimension.location().toString()),
+                    (comp)->{return "§a"+comp;});
         }, true);
         return 1;
     }

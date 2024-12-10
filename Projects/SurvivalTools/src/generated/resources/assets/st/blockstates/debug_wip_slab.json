@@ -1,0 +1,32 @@
+{
+  "variants": {
+    "type=back": {
+      "model": "st:block/debug_wip_slab_side",
+      "uvlock": true
+    },
+    "type=bottom": {
+      "model": "st:block/debug_wip_slab",
+      "uvlock": true
+    },
+    "type=front": {
+      "model": "st:block/debug_wip_slab_side",
+      "uvlock": true,
+      "y": 180
+    },
+    "type=left": {
+      "model": "st:block/debug_wip_slab_side",
+      "uvlock": true,
+      "y": 90
+    },
+    "type=right": {
+      "model": "st:block/debug_wip_slab_side",
+      "uvlock": true,
+      "y": 270
+    },
+    "type=top": {
+      "model": "st:block/debug_wip_slab",
+      "uvlock": true,
+      "x": 180
+    }
+  }
+}

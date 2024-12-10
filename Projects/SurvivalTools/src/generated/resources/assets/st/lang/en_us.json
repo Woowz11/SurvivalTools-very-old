@@ -2,10 +2,18 @@
   "block.st.concrete_block": "Concrete",
   "block.st.concrete_block_slab": "Concrete (slab)",
   "block.st.concrete_block_stairs": "Concrete (stairs)",
+  "block.st.debug_admin": "Admin Block",
+  "block.st.debug_admin.tooltip": "Indicates the admin area (the idea may change in the future)",
   "block.st.debug_notfound": "Block not Found!",
   "block.st.debug_notfound.tooltip": "This block replaces blocks whose ID were not found on the map!",
   "block.st.debug_test_block": "Test Block",
   "block.st.debug_test_block_slab": "Test Block (slab)",
   "block.st.debug_test_block_stairs": "Test Block (stairs)",
+  "block.st.debug_unfinishedzone": "Unfinished Zone",
+  "block.st.debug_unfinishedzone.tooltip": "Indicates an unfinished area",
+  "block.st.debug_wip": "Work in Progress",
+  "block.st.debug_wip.tooltip": "This block indicates that the place is under development, or it replaces blocks and objects that have not yet been created",
+  "block.st.debug_wip_slab": "Work in Progress (slab)",
+  "block.st.debug_wip_stairs": "Work in Progress (stairs)",
   "item.st.debug_test": "Test Item"
 }

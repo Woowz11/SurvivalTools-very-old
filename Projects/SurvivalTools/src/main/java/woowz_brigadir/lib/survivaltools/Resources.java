@@ -7,6 +7,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.RegistryObject;
 import woowz_brigadir.lib.survivaltools.commands.STComDimension;
+import woowz_brigadir.lib.survivaltools.commands.STComRegisterServer;
 import woowz_brigadir.lib.survivaltools.customcomponents.*;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STBlock;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STItem;
@@ -36,6 +37,22 @@ public class Resources {
                     null,
                     new ItemInfo(new ItemTooltip("Этот блок заменяет блоки ID которых не были найдены на карте!","This block replaces blocks whose ID were not found on the map!"))),
 
+            new STBlock(new ID_R_E("debug_admin","Админский блок","Admin Block"),
+                    new TextureInfo("block/debug/admin"),
+                    null,
+                    new ItemInfo(new ItemTooltip("Обозначает админскую зону (возможно задумка в будущем изменится)","Indicates the admin area (the idea may change in the future)"))),
+
+            new STBlock(new ID_R_E("debug_wip","В разработке","Work in Progress"),
+                    new TextureInfo("block/debug/wip"),
+                    new BlockInfo(null, new BlockExtraBlocks(true)),
+                    new ItemInfo(new ItemTooltip("Этот блок обозначает что место в разработке, или он собой заменяет ещё не созданные блоки и объекты","This block indicates that the place is under development, or it replaces blocks and objects that have not yet been created"))),
+
+            new STBlock(new ID_R_E("debug_unfinishedzone","Незавершённая зона","Unfinished Zone"),
+                    new TextureInfo("block/debug/unfinishedzone"),
+                    null,
+                    new ItemInfo(new ItemTooltip("Обозначает недостроенную зону","Indicates an unfinished area"))),
+
+
             new STBlock(new ID_R_E("debug_test_block","Тестовый блок","Test Block"),
                     new BlockInfo(null, new BlockExtraBlocks(true))),
 
@@ -55,7 +72,17 @@ public class Resources {
 
     /* Команды */
     public static final List<Consumer<CommandDispatcher<CommandSourceStack>>> COMMANDS = new ArrayList<>(Arrays.asList(
-            STComDimension.register
+            STComDimension.register, STComRegisterServer.register
+    ));
+
+    /* Биомы */
+    public static final List<String> BIOMES = new ArrayList<>(Arrays.asList(
+            "backrooms"
+    ));
+
+    /* Измерения */
+    public static final List<String> DIMENSIONS = new ArrayList<>(Arrays.asList(
+            "backrooms"
     ));
 
     /*======================================================================*/

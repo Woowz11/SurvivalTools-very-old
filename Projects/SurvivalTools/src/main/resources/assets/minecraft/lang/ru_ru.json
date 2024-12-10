@@ -1,18 +1,19 @@
 {
-	"commands.st.dimension"          :"Игрок телепортирован в измерение [{dimension}]!",
-	"commands.st.dimension.notplayer":"Вызываемая сущность не игрок!",
-	"commands.st.dimension.already"  :"Игрок уже находится в этом [{dimension}] измерении!",
+	"commands.st.registerserver"      : "Успешно установлен проект [{project}] на карту, а так же режим стройки [{buildmode}]!",
+	"commands.st.dimension"           : "Игрок телепортирован в измерение [{dimension}]!",
+	"commands.st.dimension.notplayer" : "Вызываемая сущность не игрок!",
+	"commands.st.dimension.already"   : "Игрок уже находится в этом [{dimension}] измерении!",
 	
-	"itemGroup.buildingBlocks": "Природные блоки",
-	"itemGroup.coloredBlocks" : "Природные блоки +",
-	"itemGroup.natural"       : "Строительные блоки",
-	"itemGroup.functional"    : "Строительные блоки +",
-	"itemGroup.redstone"      : "Интерактивные блоки",
-	"itemGroup.tools"         : "Ресурсы",
-	"itemGroup.combat"        : "Потребляемое",
-	"itemGroup.foodAndDrink"  : "Инструменты и оружие",
-	"itemGroup.ingredients"   : "Одежда",
-	"itemGroup.op"            : "Отладка",
+	"itemGroup.buildingBlocks" : "Природные блоки",
+	"itemGroup.coloredBlocks"  : "Природные блоки +",
+	"itemGroup.natural"        : "Строительные блоки",
+	"itemGroup.functional"     : "Строительные блоки +",
+	"itemGroup.redstone"       : "Интерактивные блоки",
+	"itemGroup.tools"          : "Ресурсы",
+	"itemGroup.combat"         : "Потребляемое",
+	"itemGroup.foodAndDrink"   : "Инструменты и оружие",
+	"itemGroup.ingredients"    : "Одежда",
+	"itemGroup.op"             : "Отладка",
 	
-	"itemGroup.hotbar"        : "Сохранённые объекты"
+	"itemGroup.hotbar"         : "Сохранённые объекты"
 }

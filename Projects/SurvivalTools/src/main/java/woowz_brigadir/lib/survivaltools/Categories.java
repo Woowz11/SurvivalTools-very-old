@@ -63,7 +63,10 @@ public class Categories {
         /* Одежда */
 
         /* Отладка */
+        ADD(10,"debug_admin");
         ADD(10,"debug_notfound");
+        ADD(10,"debug_unfinishedzone");
+        ADD(10,"debug_wip");
         ADD(10,"debug_test_block");
         ADD(10,"debug_test");
     }

@@ -1,18 +1,19 @@
 {
-	"commands.st.dimension"          :"Player has been teleported to a dimension [{dimension}]!",
-	"commands.st.dimension.notplayer":"Selected entity is not a player!",
-	"commands.st.dimension.already"  :"Player is already in this [{dimension}] dimension!",
+	"commands.st.registerserver"      : "Successfully installed project [{project}] on the map, as well as the build mode [{buildmode}]!",
+	"commands.st.dimension"           : "Player has been teleported to a dimension [{dimension}]!",
+	"commands.st.dimension.notplayer" : "Selected entity is not a player!",
+	"commands.st.dimension.already"   : "Player is already in this [{dimension}] dimension!",
 	
-	"itemGroup.buildingBlocks": "Natural Blocks",
-	"itemGroup.coloredBlocks" : "Natural Blocks +",
-	"itemGroup.natural"       : "Building Blocks",
-	"itemGroup.functional"    : "Building Blocks +",
-	"itemGroup.redstone"      : "Interactive Blocks",
-	"itemGroup.tools"         : "Resources",
-	"itemGroup.combat"        : "Consumable",
-	"itemGroup.foodAndDrink"  : "Tools & Weapons",
-	"itemGroup.ingredients"   : "Clothes",
-	"itemGroup.op"            : "Debug",
+	"itemGroup.buildingBlocks" : "Natural Blocks",
+	"itemGroup.coloredBlocks"  : "Natural Blocks +",
+	"itemGroup.natural"        : "Building Blocks",
+	"itemGroup.functional"     : "Building Blocks +",
+	"itemGroup.redstone"       : "Interactive Blocks",
+	"itemGroup.tools"          : "Resources",
+	"itemGroup.combat"         : "Consumable",
+	"itemGroup.foodAndDrink"   : "Tools & Weapons",
+	"itemGroup.ingredients"    : "Clothes",
+	"itemGroup.op"             : "Debug",
 	
-	"itemGroup.hotbar"        : "Saved Objects"
+	"itemGroup.hotbar"         : "Saved Objects"
 }

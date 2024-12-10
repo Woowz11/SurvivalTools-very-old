@@ -1,0 +1,65 @@
+{
+  "variants": {
+    "type=back": {
+      "model": "st:block/debug_wip_stairs_side",
+      "uvlock": true,
+      "y": 90
+    },
+    "type=bottom_b": {
+      "model": "st:block/debug_wip_stairs",
+      "uvlock": true
+    },
+    "type=bottom_f": {
+      "model": "st:block/debug_wip_stairs",
+      "uvlock": true,
+      "y": 180
+    },
+    "type=bottom_l": {
+      "model": "st:block/debug_wip_stairs",
+      "uvlock": true,
+      "y": 90
+    },
+    "type=bottom_r": {
+      "model": "st:block/debug_wip_stairs",
+      "uvlock": true,
+      "y": 270
+    },
+    "type=front": {
+      "model": "st:block/debug_wip_stairs_side",
+      "uvlock": true,
+      "y": 270
+    },
+    "type=left": {
+      "model": "st:block/debug_wip_stairs_side",
+      "uvlock": true,
+      "y": 180
+    },
+    "type=right": {
+      "model": "st:block/debug_wip_stairs_side",
+      "uvlock": true
+    },
+    "type=top_b": {
+      "model": "st:block/debug_wip_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 180
+    },
+    "type=top_f": {
+      "model": "st:block/debug_wip_stairs",
+      "uvlock": true,
+      "x": 180
+    },
+    "type=top_l": {
+      "model": "st:block/debug_wip_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 270
+    },
+    "type=top_r": {
+      "model": "st:block/debug_wip_stairs",
+      "uvlock": true,
+      "x": 180,
+      "y": 90
+    }
+  }
+}

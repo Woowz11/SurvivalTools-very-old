@@ -2,10 +2,18 @@
   "block.st.concrete_block": "Бетон",
   "block.st.concrete_block_slab": "Бетон (плита)",
   "block.st.concrete_block_stairs": "Бетон (ступеньки)",
+  "block.st.debug_admin": "Админский блок",
+  "block.st.debug_admin.tooltip": "Обозначает админскую зону (возможно задумка в будущем изменится)",
   "block.st.debug_notfound": "Не найденный блок!",
   "block.st.debug_notfound.tooltip": "Этот блок заменяет блоки ID которых не были найдены на карте!",
   "block.st.debug_test_block": "Тестовый блок",
   "block.st.debug_test_block_slab": "Тестовый блок (плита)",
   "block.st.debug_test_block_stairs": "Тестовый блок (ступеньки)",
+  "block.st.debug_unfinishedzone": "Незавершённая зона",
+  "block.st.debug_unfinishedzone.tooltip": "Обозначает недостроенную зону",
+  "block.st.debug_wip": "В разработке",
+  "block.st.debug_wip.tooltip": "Этот блок обозначает что место в разработке, или он собой заменяет ещё не созданные блоки и объекты",
+  "block.st.debug_wip_slab": "В разработке (плита)",
+  "block.st.debug_wip_stairs": "В разработке (ступеньки)",
   "item.st.debug_test": "Тестовый предмет"
 }
