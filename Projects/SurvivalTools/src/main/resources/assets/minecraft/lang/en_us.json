@@ -1,4 +1,8 @@
 {
+	"commands.st.dimension"          :"Player has been teleported to a dimension [{dimension}]!",
+	"commands.st.dimension.notplayer":"Selected entity is not a player!",
+	"commands.st.dimension.already"  :"Player is already in this [{dimension}] dimension!",
+	
 	"itemGroup.buildingBlocks": "Natural Blocks",
 	"itemGroup.coloredBlocks" : "Natural Blocks +",
 	"itemGroup.natural"       : "Building Blocks",

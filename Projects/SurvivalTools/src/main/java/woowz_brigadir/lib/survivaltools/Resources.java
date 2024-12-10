@@ -1,9 +1,12 @@
 package woowz_brigadir.lib.survivaltools;
 
+import com.mojang.brigadier.CommandDispatcher;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.RegistryObject;
+import woowz_brigadir.lib.survivaltools.commands.STComDimension;
 import woowz_brigadir.lib.survivaltools.customcomponents.*;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STBlock;
 import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STItem;
@@ -11,6 +14,8 @@ import woowz_brigadir.lib.survivaltools.register.MBLOCKS;
 import woowz_brigadir.lib.survivaltools.register.MITEMS;
 
 import java.util.*;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 public class Resources {
     /*
@@ -22,6 +27,7 @@ public class Resources {
 
     */
 
+    /* Блоки */
     public static final List<STBlock> BLOCKS = new ArrayList<>(Arrays.asList(
 
             /* Отладочные блоки */
@@ -40,10 +46,16 @@ public class Resources {
 
     ));
 
+    /* Предметы */
     public static final List<STItem> ITEMS = new ArrayList<>(Arrays.asList(
 
             new STItem(new ID_R_E("debug_test","Тестовый предмет","Test Item"))
 
+    ));
+
+    /* Команды */
+    public static final List<Consumer<CommandDispatcher<CommandSourceStack>>> COMMANDS = new ArrayList<>(Arrays.asList(
+            STComDimension.register
     ));
 
     /*======================================================================*/
