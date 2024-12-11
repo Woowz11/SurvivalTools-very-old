@@ -13,7 +13,7 @@
 	"itemGroup.combat"         : "Потребляемое",
 	"itemGroup.foodAndDrink"   : "Инструменты и оружие",
 	"itemGroup.ingredients"    : "Одежда",
-	"itemGroup.op"             : "Отладка",
+	"itemGroup.op"             : "Отладка и генераторы",
 	
 	"itemGroup.hotbar"         : "Сохранённые объекты"
 }

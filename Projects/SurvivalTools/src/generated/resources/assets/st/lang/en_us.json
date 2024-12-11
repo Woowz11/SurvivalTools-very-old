@@ -15,5 +15,11 @@
   "block.st.debug_wip.tooltip": "This block indicates that the place is under development, or it replaces blocks and objects that have not yet been created",
   "block.st.debug_wip_slab": "Work in Progress (slab)",
   "block.st.debug_wip_stairs": "Work in Progress (stairs)",
+  "block.st.generator_backrooms_carpet": "[Generator] Backrooms Carpet",
+  "block.st.generator_backrooms_carpet.tooltip": "Generates a carpet Level 0",
+  "block.st.generator_backrooms_ceiling": "[Generator] Backrooms Ceiling",
+  "block.st.generator_backrooms_ceiling.tooltip": "Generates a ceiling Level 0",
+  "block.st.generator_backrooms_wall": "[Generator] Backrooms Wall",
+  "block.st.generator_backrooms_wall.tooltip": "Generates a wall Level 0",
   "item.st.debug_test": "Test Item"
 }

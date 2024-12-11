@@ -26,6 +26,8 @@ public class Categories {
                 break;
             case 10: Resources.CATEGORY_Debug.add(ID);
                 break;
+            case 11: Resources.CATEGORY_Debug.add(ID);
+                break;
         }
 
         if(Resources.BLOCKS_INFO.get(ID)!=null){
@@ -61,6 +63,11 @@ public class Categories {
         /* Инструменты и оружие */
 
         /* Одежда */
+
+        /* Генераторы */
+        ADD(11,"generator_backrooms_carpet");
+        ADD(11,"generator_backrooms_wall");
+        ADD(11,"generator_backrooms_ceiling");
 
         /* Отладка */
         ADD(10,"debug_admin");

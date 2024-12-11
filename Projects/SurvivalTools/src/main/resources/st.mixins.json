@@ -1,9 +1,8 @@
 {
   "required": true,
-  "minVersion": "0.8",
+  "compatibilityLevel": "JAVA_21",
   "package": "woowz_brigadir.lib.survivaltools.mixin",
-  "compatibilityLevel": "JAVA_8",
-  "refmap": "st.refmap.json",
+  "refmap": "st.mixins.refmap.json",
   "mixins": [
     "MinixBlock",
     "MixinChunkSerializer",

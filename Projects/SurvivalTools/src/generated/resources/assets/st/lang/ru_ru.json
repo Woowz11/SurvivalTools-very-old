@@ -15,5 +15,11 @@
   "block.st.debug_wip.tooltip": "Этот блок обозначает что место в разработке, или он собой заменяет ещё не созданные блоки и объекты",
   "block.st.debug_wip_slab": "В разработке (плита)",
   "block.st.debug_wip_stairs": "В разработке (ступеньки)",
+  "block.st.generator_backrooms_carpet": "[Генератор] Backrooms ковёр",
+  "block.st.generator_backrooms_carpet.tooltip": "Генерирует ковёр Level 0",
+  "block.st.generator_backrooms_ceiling": "[Генератор] Backrooms потолок",
+  "block.st.generator_backrooms_ceiling.tooltip": "Генерирует ковёр Level 0",
+  "block.st.generator_backrooms_wall": "[Генератор] Backrooms стена",
+  "block.st.generator_backrooms_wall.tooltip": "Генерирует стену Level 0",
   "item.st.debug_test": "Тестовый предмет"
 }

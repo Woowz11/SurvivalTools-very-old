@@ -10,7 +10,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
-import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
@@ -22,14 +21,14 @@ import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import woowz_brigadir.lib.survivaltools.STBlockStateInfo;
+import woowz_brigadir.lib.survivaltools.ST;
 import woowz_brigadir.lib.survivaltools.blockstateproperties.STBlockDirectionRotation;
+import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STBlock;
 
 import javax.annotation.Nullable;
 
-public class STStairsBlock extends Block implements SimpleWaterloggedBlock {
+public class STStairsBlock extends STBlockBase implements SimpleWaterloggedBlock {
     public static final MapCodec<STStairsBlock> CODEC = simpleCodec(STStairsBlock::new);
     public static final EnumProperty<STBlockDirectionRotation> TYPE;
     public static final BooleanProperty WATERLOGGED;
@@ -110,10 +109,10 @@ public class STStairsBlock extends Block implements SimpleWaterloggedBlock {
         BlockState result = null;
         switch (dir){
             case Direction.DOWN:
-                result = (BlockState)bs.setValue(TYPE, STBlockStateInfo.getHorizontalDirection_SDR(bpc,true));
+                result = (BlockState)bs.setValue(TYPE, ST.getHorizontalDirection_SDR(bpc,true));
                 break;
             case Direction.UP:
-                result = (BlockState)bs.setValue(TYPE, STBlockStateInfo.getHorizontalDirection_SDR(bpc,false));
+                result = (BlockState)bs.setValue(TYPE, ST.getHorizontalDirection_SDR(bpc,false));
                 break;
             case Direction.NORTH:
                 result = (BlockState) bs.setValue(TYPE, STBlockDirectionRotation.BACK);
@@ -171,19 +170,19 @@ public class STStairsBlock extends Block implements SimpleWaterloggedBlock {
     static {
         TYPE = EnumProperty.create("type", STBlockDirectionRotation.class);;
         WATERLOGGED = BlockStateProperties.WATERLOGGED;
-        BOTTOM_B_COLLISION = STBlockStateInfo.BlockBoxTwo(0,0,0,16,8,16,0,8,8,16,16,16);
-        BOTTOM_F_COLLISION = STBlockStateInfo.BlockBoxTwo(0,0,0,16,8,16,0,8,0,16,16,8 );
-        BOTTOM_R_COLLISION = STBlockStateInfo.BlockBoxTwo(0,0,0,16,8,16,8,8,0,16,16,16);
-        BOTTOM_L_COLLISION = STBlockStateInfo.BlockBoxTwo(0,0,0,16,8,16,0,8,0,8 ,16,16);
+        BOTTOM_B_COLLISION = ST.BlockBoxTwo(0,0,0,16,8,16,0,8,8,16,16,16);
+        BOTTOM_F_COLLISION = ST.BlockBoxTwo(0,0,0,16,8,16,0,8,0,16,16,8 );
+        BOTTOM_R_COLLISION = ST.BlockBoxTwo(0,0,0,16,8,16,8,8,0,16,16,16);
+        BOTTOM_L_COLLISION = ST.BlockBoxTwo(0,0,0,16,8,16,0,8,0,8 ,16,16);
 
-        TOP_B_COLLISION    = STBlockStateInfo.BlockBoxTwo(0,8,0,16,16,16,0,0,8,16,8,16);
-        TOP_F_COLLISION    = STBlockStateInfo.BlockBoxTwo(0,8,0,16,16,16,0,0,0,16,8,8 );
-        TOP_R_COLLISION    = STBlockStateInfo.BlockBoxTwo(0,8,0,16,16,16,8,0,0,16,8,16);
-        TOP_L_COLLISION    = STBlockStateInfo.BlockBoxTwo(0,8,0,16,16,16,0,0,0,8 ,8,16);
+        TOP_B_COLLISION    = ST.BlockBoxTwo(0,8,0,16,16,16,0,0,8,16,8,16);
+        TOP_F_COLLISION    = ST.BlockBoxTwo(0,8,0,16,16,16,0,0,0,16,8,8 );
+        TOP_R_COLLISION    = ST.BlockBoxTwo(0,8,0,16,16,16,8,0,0,16,8,16);
+        TOP_L_COLLISION    = ST.BlockBoxTwo(0,8,0,16,16,16,0,0,0,8 ,8,16);
 
-        RIGHT_COLLISION    = STBlockStateInfo.BlockBoxTwo(8,0,0,16,16,16,0,0,8,8 ,16,16);
-        LEFT_COLLISION     = STBlockStateInfo.BlockBoxTwo(0,0,0,8 ,16,16,8,0,0,16,16,8 );
-        FRONT_COLLISION    = STBlockStateInfo.BlockBoxTwo(0,0,0,16,16,8 ,8,0,8,16,16,16);
-        BACK_COLLISION     = STBlockStateInfo.BlockBoxTwo(0,0,8,16,16,16,0,0,0,8 ,16,8 );
+        RIGHT_COLLISION    = ST.BlockBoxTwo(8,0,0,16,16,16,0,0,8,8 ,16,16);
+        LEFT_COLLISION     = ST.BlockBoxTwo(0,0,0,8 ,16,16,8,0,0,16,16,8 );
+        FRONT_COLLISION    = ST.BlockBoxTwo(0,0,0,16,16,8 ,8,0,8,16,16,16);
+        BACK_COLLISION     = ST.BlockBoxTwo(0,0,8,16,16,16,0,0,0,8 ,16,8 );
     }
 }

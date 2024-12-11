@@ -8,6 +8,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 import woowz_brigadir.lib.survivaltools.Base;
 import woowz_brigadir.lib.survivaltools.Resources;
+import woowz_brigadir.lib.survivaltools.custom.block.STBlockGenerator;
 import woowz_brigadir.lib.survivaltools.custom.block.STSlabBlock;
 import woowz_brigadir.lib.survivaltools.custom.block.STStairsBlock;
 import woowz_brigadir.lib.survivaltools.customcomponents.BlockInfo;
@@ -22,17 +23,22 @@ public class MBLOCKS {
 
     public static void REGISTERBLOCK(STBlock info){
         BlockBehaviour.Properties BB = BlockBehaviour.Properties.of();
-        Resources.REGISTERED_BLOCKS.put(info.getID(),Register_DefaultBlock(info.Name,BB,info));
 
-        if(info.BInfo!=null) {
-            BlockInfo i = info.BInfo;
-            if (i.ExtraBlocks.CreateSlab) {
-                ID_R_E name = info.Name.cloneWithoutLang(info.getID() + "_slab");
-                Resources.REGISTERED_BLOCKS.put(name.ID, Register_SlabBlock(name, BB,info));
-            }
-            if (i.ExtraBlocks.CreateStairs) {
-                ID_R_E name = info.Name.cloneWithoutLang(info.getID() + "_stairs");
-                Resources.REGISTERED_BLOCKS.put(name.ID, Register_StairsBlock(name, BB,info));
+        if(info.IsGenerator){
+            Resources.REGISTERED_BLOCKS.put(info.getID(), Register_GeneratorBlock(info.Name, BB, info));
+        }else {
+            Resources.REGISTERED_BLOCKS.put(info.getID(), Register_DefaultBlock(info.Name, BB, info));
+
+            if (info.BInfo != null) {
+                BlockInfo i = info.BInfo;
+                if (i.ExtraBlocks.CreateSlab) {
+                    ID_R_E name = info.Name.cloneWithoutLang(info.getID() + "_slab");
+                    Resources.REGISTERED_BLOCKS.put(name.ID, Register_SlabBlock(name, BB, info));
+                }
+                if (i.ExtraBlocks.CreateStairs) {
+                    ID_R_E name = info.Name.cloneWithoutLang(info.getID() + "_stairs");
+                    Resources.REGISTERED_BLOCKS.put(name.ID, Register_StairsBlock(name, BB, info));
+                }
             }
         }
     }
@@ -52,6 +58,11 @@ public class MBLOCKS {
     /* Регистрация ступенек */
     public static RegistryObject<Block> Register_StairsBlock(ID_R_E name, BlockBehaviour.Properties sup, STBlock info){
         return Register_TBlock(name,()->new STStairsBlock(sup),info);
+    }
+
+    /* Регистрация генератора */
+    public static RegistryObject<Block> Register_GeneratorBlock(ID_R_E name, BlockBehaviour.Properties sup, STBlock info){
+        return Register_TBlock(name,()->new STBlockGenerator(sup),info);
     }
 
     /* Регистрация блока */

@@ -56,6 +56,31 @@ public class Resources {
             new STBlock(new ID_R_E("debug_test_block","Тестовый блок","Test Block"),
                     new BlockInfo(null, new BlockExtraBlocks(true))),
 
+            /* Генераторы */
+            new STBlock(new ID_R_E("generator_backrooms_wall","Backrooms стена","Backrooms Wall"),
+                    new TextureInfo("block/generator/backrooms_wall"),
+                    new ItemInfo(new ItemTooltip("Генерирует стену Level 0","Generates a wall Level 0")),
+                    new BlockGenerator(new ArrayList<>(Arrays.asList(
+                            new BGRandomB("debug_test")
+                    )))),
+
+            new STBlock(new ID_R_E("generator_backrooms_ceiling","Backrooms потолок","Backrooms Ceiling"),
+                    new TextureInfo("block/generator/backrooms_ceiling"),
+                    new ItemInfo(new ItemTooltip("Генерирует ковёр Level 0","Generates a ceiling Level 0")),
+                    new BlockGenerator(new ArrayList<>(Arrays.asList(
+                            new BGRandomB("debug_test"),
+                            new BGRandomB("debug_wip")
+                    )))),
+
+            new STBlock(new ID_R_E("generator_backrooms_carpet","Backrooms ковёр","Backrooms Carpet"),
+                    new TextureInfo("block/generator/backrooms_carpet"),
+                    new ItemInfo(new ItemTooltip("Генерирует ковёр Level 0","Generates a carpet Level 0")),
+                    new BlockGenerator(new ArrayList<>(Arrays.asList(
+                            new BGRandomB("debug_test",90),
+                            new BGRandomB("debug_wip",5)
+                    )))),
+
+
             /* Строительные блоки */
             new STBlock(new ID_R_E("concrete_block","Бетон","Concrete"),
                     new TextureInfo("block/concrete/0"),

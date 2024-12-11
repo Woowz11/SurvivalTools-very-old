@@ -41,7 +41,7 @@ public class MixinCreativeModeTabs {
             CATEGORY = ADDCATEGORY(CATEGORY, Resources.CATEGORY_NatBlocksPlus);
         }).build());
         Registry.register(pRegistry, CreativeModeTabs.NATURAL_BLOCKS, CreativeModeTab.builder(CreativeModeTab.Row.TOP, 2).title(Component.translatable("itemGroup.natural")).icon(() -> {
-            return new ItemStack(Blocks.BARRIER);
+            return new ItemStack(Resources.REGISTERED_ITEMS.get("concrete_block").get());
         }).displayItems((p_288945_, CATEGORY) -> {
             /* Строительные блоки */
             CATEGORY = ADDCATEGORY(CATEGORY, Resources.CATEGORY_BildBlocks);
@@ -112,7 +112,7 @@ public class MixinCreativeModeTabs {
 
         }).build());
         Registry.register(pRegistry, CreativeModeTabs.OP_BLOCKS, CreativeModeTab.builder(CreativeModeTab.Row.BOTTOM, 5).title(Component.translatable("itemGroup.op")).icon(() -> {
-            return new ItemStack(Items.BARRIER);
+            return new ItemStack(Resources.REGISTERED_ITEMS.get("debug_wip").get());
         }).alignedRight().displayItems((p_341532_, CATEGORY) -> {
             /* Отладка */
             CATEGORY = ADDCATEGORY(CATEGORY, Resources.CATEGORY_Debug);

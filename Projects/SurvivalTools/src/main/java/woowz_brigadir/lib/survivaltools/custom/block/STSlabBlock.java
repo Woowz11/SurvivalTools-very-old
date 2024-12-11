@@ -21,10 +21,11 @@ import net.minecraft.world.level.pathfinder.PathComputationType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import woowz_brigadir.lib.survivaltools.blockstateproperties.STBlockDirection;
+import woowz_brigadir.lib.survivaltools.customcomponents.stobjects.STBlock;
 
 import javax.annotation.Nullable;
 
-public class STSlabBlock extends Block implements SimpleWaterloggedBlock {
+public class STSlabBlock extends STBlockBase implements SimpleWaterloggedBlock {
     public static final MapCodec<STSlabBlock> CODEC = simpleCodec(STSlabBlock::new);
     public static final EnumProperty<STBlockDirection> TYPE;
     public static final BooleanProperty WATERLOGGED;

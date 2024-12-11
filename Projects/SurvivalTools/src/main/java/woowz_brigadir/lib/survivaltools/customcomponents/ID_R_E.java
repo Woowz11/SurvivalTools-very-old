@@ -24,4 +24,8 @@ public class ID_R_E {
     public ID_R_E cloneWithoutLang(){
         return new ID_R_E(ID);
     }
+
+    public ID_R_E Add(boolean AtEnd, String rus, String eng){
+        return new ID_R_E(ID,AtEnd?Rus+rus:rus+Rus,AtEnd?Eng+eng:eng+Eng);
+    }
 }
