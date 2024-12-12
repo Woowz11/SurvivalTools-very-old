@@ -1,7 +1,7 @@
 {
   "required": true,
   "compatibilityLevel": "JAVA_21",
-  "package": "woowz_brigadir.lib.survivaltools.mixin",
+  "package": "woowz.lib.survivaltools.mixin",
   "refmap": "st.mixins.refmap.json",
   "mixins": [
     "MixinBlock",
