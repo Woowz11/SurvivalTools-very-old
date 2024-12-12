@@ -7,9 +7,14 @@
     "MixinBlock",
     "MixinChunkSerializer",
     "MixinCreativeModeTabs",
+    "MixinExplosion",
+    "MixinFallingBlock",
     "MixinPlayer"
   ],
   "client": [
+    "MixinDeathScreen",
+    "MixinLogoRenderer",
+    "MixinTitleScreen"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -15,5 +15,7 @@
 	"itemGroup.ingredients"    : "Clothes",
 	"itemGroup.op"             : "Debug & Generators",
 	
-	"itemGroup.hotbar"         : "Saved Objects"
+	"itemGroup.hotbar"         : "Saved Objects",
+	
+	"title.credits": "When the license is written, it will appear here!"
 }

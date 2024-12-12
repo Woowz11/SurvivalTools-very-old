@@ -15,5 +15,7 @@
 	"itemGroup.ingredients"    : "Одежда",
 	"itemGroup.op"             : "Отладка и генераторы",
 	
-	"itemGroup.hotbar"         : "Сохранённые объекты"
+	"itemGroup.hotbar"         : "Сохранённые объекты",
+	
+	"title.credits": "Когда лицензия будет написана, тут появиться!"
 }

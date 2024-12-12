@@ -62,62 +62,10 @@ public class MixinPlayer extends LivingEntity {
         }
     }
 
-    /*@Inject(at = @At(value = "HEAD"), cancellable = true, method = "Lnet/minecraft/world/entity/player/Player;aiStep()V")
-    private void aiStep(CallbackInfo info) {
-        info.cancel();
-
-        Player P = (Player)((Object)this);
-
-        if(Private.Get(P,"jumpTriggerTime", Integer.class)!=null&&Private.Get(P, "inventory", Inventory.class)!=null&&Private.Get(P, "abilities", Abilities.class)!=null) {
-            if (Private.Get(P, "jumpTriggerTime", Integer.class) > 0) {
-                Private.Set(P, "jumpTriggerTime", (int) Private.Get(P, "jumpTriggerTime", Integer.class) - 1);
-            }
-
-            Private.Get(P, "inventory", Inventory.class).tick();
-            P.oBob = P.bob;
-            super.aiStep();
-            this.setSpeed((float) this.getAttributeValue(Attributes.MOVEMENT_SPEED));
-            float FallingFloat;
-            if (this.onGround() && !this.isDeadOrDying() && !this.isSwimming()) {
-                FallingFloat = Math.min(0.1F, (float) this.getDeltaMovement().horizontalDistance());
-            } else {
-                FallingFloat = 0.0F;
-            }
-
-            P.bob += (FallingFloat - P.bob) * 0.4F;
-            if (this.getHealth() > 0.0F && !this.isSpectator()) {
-                AABB aabb;
-                if (this.isPassenger() && !this.getVehicle().isRemoved()) {
-                    aabb = this.getBoundingBox().minmax(this.getVehicle().getBoundingBox()).inflate(1.0, 0.0, 1.0);
-                } else {
-                    aabb = this.getBoundingBox().inflate(1.0, 0.5, 1.0);
-                }
-
-                List<Entity> list = this.level().getEntities(this, aabb);
-                List<Entity> list1 = Lists.newArrayList();
-                Iterator var5 = list.iterator();
-
-                while (var5.hasNext()) {
-                    Entity entity = (Entity) var5.next();
-                    if (entity.getType() == EntityType.EXPERIENCE_ORB) {
-                        list1.add(entity);
-                    } else if (!entity.isRemoved()) {
-                        this.touch(entity);
-                    }
-                }
-
-                if (!list1.isEmpty()) {
-                    this.touch((Entity) Util.getRandom(list1, this.random));
-                }
-            }
-
-            this.playShoulderEntityAmbientSound(P.getShoulderEntityLeft());
-            this.playShoulderEntityAmbientSound(P.getShoulderEntityRight());
-            if (!this.level().isClientSide && (this.fallDistance > 0.5F || this.isInWater()) || Private.Get(P, "abilities", Abilities.class).flying || this.isSleeping() || this.isInPowderSnow) {
-                this.removeEntitiesOnShoulder();
-            }
-        }
-    }*/
+    @Inject(at = @At(value = "HEAD"), cancellable = true, method = "Lnet/minecraft/world/entity/player/Player;shouldShowName()Z")
+    private void shouldShowName(CallbackInfoReturnable<Boolean> info) {
+        info.cancel(); info.setReturnValue(false);
+    }
 
     /*======================================================================*/
 

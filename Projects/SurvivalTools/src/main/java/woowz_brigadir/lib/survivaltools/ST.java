@@ -2,6 +2,7 @@ package woowz_brigadir.lib.survivaltools;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.BooleanOp;
@@ -50,4 +51,14 @@ public class ST {
         return ElementFromST(ID);
     }
     public static boolean BlockFromST(Block block){return BlockFromST(GetBlockID(block));}
+
+    /* Игрок в креативе */
+    public static boolean InCreative(Player plr){
+        return plr.isCreative()||plr.isSpectator();
+    }
+
+    /* Игрок в выживании */
+    public static boolean InSurvival(Player plr){
+        return !InCreative(plr);
+    }
 }
