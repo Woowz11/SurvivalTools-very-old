@@ -42,8 +42,7 @@ public class STComDimension {
         Minecraft.getInstance().player.connection.sendCommand("execute in "+targetDimension.location().toString()+" run tp @s ~ ~ ~");
 
         s.sendSuccess(() -> {
-            return STText.Edit(STText.From("commands.st.dimension","{dimension}",targetDimension.location().toString()),
-                    (comp)->{return "§a"+comp;});
+            return STText.MakeGreen(STText.From("commands.st.dimension","{dimension}",targetDimension.location().toString()));
         }, true);
         return 1;
     }

@@ -21,4 +21,16 @@ public class STText {
         String result = edit.apply(comp.getString());
         return Component.literal(result);
     }
+
+    public static Component AddToStart(Component comp, String what){
+        return Edit(comp,str -> {return what+str;});
+    }
+
+    public static Component AddToEnd(Component comp, String what){
+        return Edit(comp,str -> {return str+what;});
+    }
+
+    public static Component MakeGreen(Component comp){
+        return AddToStart(comp,"§a");
+    }
 }

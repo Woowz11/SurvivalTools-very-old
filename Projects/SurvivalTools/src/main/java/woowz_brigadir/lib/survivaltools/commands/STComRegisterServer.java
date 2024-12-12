@@ -5,9 +5,14 @@ import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraftforge.client.ClientCommandHandler;
 import woowz_brigadir.lib.survivaltools.customcomponents.STText;
 import woowz_brigadir.lib.survivaltools.enums.ProjectTypes;
 
@@ -36,44 +41,66 @@ public class STComRegisterServer {
         );
     };
 
-    private static void changeGamerule(String gamerule, String value){
-        Minecraft.getInstance().player.connection.sendCommand("gamerule "+gamerule+" "+value);
+    private static void RunCommand(CommandSourceStack s, String command){
+        LocalPlayer player = Minecraft.getInstance().player;
+        player.connection.sendCommand(command);
+    }
+
+    private static void changeGamerule(CommandSourceStack s, String gamerule, String value){
+        RunCommand(s,"gamerule "+gamerule+" "+value);
     }
 
     private static int execute(CommandContext<CommandSourceStack> context,ProjectTypes project,boolean buildmode) throws CommandSyntaxException {
         CommandSourceStack s = context.getSource();
 
-        changeGamerule("announceAdvancements","false");
-        changeGamerule("commandModificationBlockLimit",buildmode?"1000000":"32768");
-        changeGamerule("disableElytraMovementCheck","true");
-        changeGamerule("disableRaids","true");
-        changeGamerule("doFireTick","false");
-        changeGamerule("doInsomnia","false");
-        changeGamerule("doMobSpawning","false");
-        changeGamerule("doPatrolSpawning","false");
-        changeGamerule("doTraderSpawning","false");
-        changeGamerule("doVinesSpread","false");
-        changeGamerule("doWeatherCycle","false");
-        changeGamerule("doWardenSpawning","false");
-        changeGamerule("enderPearlsVanishOnDeath","false");
-        changeGamerule("keepInventory",buildmode?"true":"false");
-        changeGamerule("maxEntityCramming","0");
-        changeGamerule("mobGriefing","false");
-        changeGamerule("naturalRegeneration","false");
-        changeGamerule("playersNetherPortalCreativeDelay","100000");
-        changeGamerule("playersNetherPortalDefaultDelay","100000");
-        changeGamerule("projectilesCanBreakBlocks","false");
-        changeGamerule("randomTickSpeed",buildmode?"0":"512");
-        changeGamerule("reducedDebugInfo",buildmode?"false":"true");
-        changeGamerule("showDeathMessages",buildmode?"true":"false");
-        changeGamerule("snowAccumulationHeight","0");
-        changeGamerule("spawnChunkRadius","0");
-        changeGamerule("spawnRadius","0");
-        changeGamerule("waterSourceConversion","false");
+        if (!(s.getEntity() instanceof ServerPlayer player)) {
+            throw new SimpleCommandExceptionType(STText.From("commands.st.dimension.notplayer")).create();
+        }
+
+        String OnlyPlayers = "@a";
+        String WithoutPlayers = "@e[type=!minecraft:player]";
+        String Everyone = "@e";
+
+        changeGamerule(s,"announceAdvancements","false");
+        changeGamerule(s,"commandModificationBlockLimit",buildmode?"1000000":"32768");
+        changeGamerule(s,"disableElytraMovementCheck","true");
+        changeGamerule(s,"disableRaids","true");
+        changeGamerule(s,"doFireTick","false");
+        changeGamerule(s,"doInsomnia","false");
+        changeGamerule(s,"doMobSpawning","false");
+        changeGamerule(s,"doPatrolSpawning","false");
+        changeGamerule(s,"doTraderSpawning","false");
+        changeGamerule(s,"doVinesSpread","false");
+        changeGamerule(s,"doWeatherCycle","false");
+        changeGamerule(s,"doWardenSpawning","false");
+        changeGamerule(s,"enderPearlsVanishOnDeath","false");
+        changeGamerule(s,"keepInventory",buildmode?"true":"false");
+        changeGamerule(s,"maxEntityCramming","0");
+        changeGamerule(s,"mobGriefing","false");
+        changeGamerule(s,"naturalRegeneration","false");
+        changeGamerule(s,"playersNetherPortalCreativeDelay","100000");
+        changeGamerule(s,"playersNetherPortalDefaultDelay","100000");
+        changeGamerule(s,"projectilesCanBreakBlocks","false");
+        changeGamerule(s,"randomTickSpeed",buildmode?"0":"512");
+        changeGamerule(s,"reducedDebugInfo",buildmode?"false":"true");
+        changeGamerule(s,"showDeathMessages",buildmode?"true":"false");
+        changeGamerule(s,"snowAccumulationHeight","0");
+        changeGamerule(s,"spawnChunkRadius","0");
+        changeGamerule(s,"spawnRadius","0");
+        changeGamerule(s,"waterSourceConversion","false");
+
+        RunCommand(s,"difficulty hard");
+
+        RunCommand(s,"xp set "+OnlyPlayers+" 0");
+        RunCommand(s,"kill "+WithoutPlayers);
+
+        if(!buildmode){
+            RunCommand(s,"clear "+OnlyPlayers);
+            RunCommand(s,"effect clear "+Everyone);
+        }
 
         s.sendSuccess(() -> {
-            return STText.Edit(STText.From("commands.st.registerserver","{project}",project.name(),"{buildmode}",buildmode?"true":"false"),
-                    (comp)->{return "§a"+comp;});
+            return STText.MakeGreen(STText.From("commands.st.registerserver","{project}",project.name(),"{buildmode}",buildmode?"true":"false"));
         }, true);
         return 1;
     }

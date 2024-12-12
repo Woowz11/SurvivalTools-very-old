@@ -4,9 +4,10 @@
   "package": "woowz_brigadir.lib.survivaltools.mixin",
   "refmap": "st.mixins.refmap.json",
   "mixins": [
-    "MinixBlock",
+    "MixinBlock",
     "MixinChunkSerializer",
-    "MixinCreativeModeTabs"
+    "MixinCreativeModeTabs",
+    "MixinPlayer"
   ],
   "client": [
   ],

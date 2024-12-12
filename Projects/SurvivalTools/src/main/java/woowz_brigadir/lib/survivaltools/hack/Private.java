@@ -29,8 +29,14 @@ public class Private {
                     return (T)(Long)value;
                 } else if (fieldType.getName().equals("int")) {
                     return (T)(Integer)value;
+                } else if (fieldType.getName().equals("float")) {
+                    return (T)(Float)value;
+                } else if (fieldType.getName().equals("double")) {
+                    return (T)(Double)value;
+                }else{
+                    L.error("Can't get PRIMITIVE private value ({}): {}", fieldType.getName(),value.toString());
+                    return fieldType.cast(value);
                 }
-                return fieldType.cast(value);
             } else {
                 return fieldType.cast(value);
             }

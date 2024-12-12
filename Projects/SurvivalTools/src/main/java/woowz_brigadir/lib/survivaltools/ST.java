@@ -1,7 +1,9 @@
 package woowz_brigadir.lib.survivaltools;
 
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -32,4 +34,20 @@ public class ST {
     public static String RemoveFromIDSlabsStairsETC(String ID){
         return RemoveEnd(RemoveEnd(ID,"_stairs"),"_slab");
     }
+
+    /* Элемент из ST */
+    public static boolean ElementFromST(String ID){
+        return ID.startsWith("st:");
+    }
+
+    /* Получить айди блока */
+    public static String GetBlockID(Block block){
+        return BuiltInRegistries.BLOCK.wrapAsHolder(block).getRegisteredName();
+    }
+
+    /* Блок из ST */
+    public static boolean BlockFromST(String ID){
+        return ElementFromST(ID);
+    }
+    public static boolean BlockFromST(Block block){return BlockFromST(GetBlockID(block));}
 }
