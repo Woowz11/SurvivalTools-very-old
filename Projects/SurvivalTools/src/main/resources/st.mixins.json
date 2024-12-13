@@ -12,8 +12,11 @@
     "MixinPlayer"
   ],
   "client": [
+    "MixinCamera",
     "MixinDeathScreen",
     "MixinLogoRenderer",
+    "MixinPlayerModel",
+    "MixinPlayerRenderer",
     "MixinTitleScreen"
   ],
   "injectors": {
