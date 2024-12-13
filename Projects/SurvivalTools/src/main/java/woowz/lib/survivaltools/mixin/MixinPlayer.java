@@ -1,14 +1,19 @@
 package woowz.lib.survivaltools.mixin;
 
+import com.mojang.serialization.DataResult;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.nbt.*;
 import net.minecraft.world.entity.*;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
+import org.slf4j.Logger;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -19,6 +24,7 @@ import woowz.lib.survivaltools.ST;
 import woowz.lib.survivaltools.hack.Private;
 
 import javax.annotation.Nullable;
+import java.util.Objects;
 
 @Mixin(Player.class)
 public class MixinPlayer extends LivingEntity {
@@ -59,6 +65,19 @@ public class MixinPlayer extends LivingEntity {
     private void shouldShowName(CallbackInfoReturnable<Boolean> info) {
         info.cancel(); info.setReturnValue(false);
     }
+
+    /*@Inject(at = @At(value = "HEAD"), method = "Lnet/minecraft/world/entity/player/Player;readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V")
+    private void readAdditionalSaveData(CompoundTag ct, CallbackInfo info) {
+        ListTag st_plrinfo = ct.getList("ST_PlayerInformation", 10);
+    }
+
+    @Inject(at = @At(value = "HEAD"), method = "Lnet/minecraft/world/entity/player/Player;addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V")
+    private void addAdditionalSaveData(CompoundTag ct, CallbackInfo info) {
+        ListTag st_plrinfo = new ListTag();
+
+        st_plrinfo.add();
+        ct.put("ST_PlayerInformation", this.inventory.save(new ListTag()));
+    }*/
 
     /*======================================================================*/
 
