@@ -1,4 +1,4 @@
-package woowz.lib.survivaltools.data;
+package woowz.lib.survivaltools.data.providers;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -11,23 +11,24 @@ import net.minecraftforge.common.util.INBTSerializable;
 import net.minecraftforge.common.util.LazyOptional;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import woowz.lib.survivaltools.data.PlayerDataPermanent;
 
-public class MPlayerDataProvider implements ICapabilityProvider, INBTSerializable<CompoundTag> {
-    public static Capability<MPlayerData> PLAYER_DATA = CapabilityManager.get(new CapabilityToken<MPlayerData>() {});
+public class PlayerDataPermanentProvider implements ICapabilityProvider, INBTSerializable<CompoundTag> {
+    public static Capability<PlayerDataPermanent> PLAYER_DATA_PERMANENT = CapabilityManager.get(new CapabilityToken<PlayerDataPermanent>() {});
 
-    private MPlayerData playerdata = null;
-    private final LazyOptional<MPlayerData> optional = LazyOptional.of(this::createMPlayerData);
+    private PlayerDataPermanent data = null;
+    private final LazyOptional<PlayerDataPermanent> optional = LazyOptional.of(this::createMPlayerData);
 
-    private MPlayerData createMPlayerData(){
-        if(playerdata == null){
-            playerdata = new MPlayerData();
+    private PlayerDataPermanent createMPlayerData(){
+        if(data == null){
+            data = new PlayerDataPermanent();
         }
-        return playerdata;
+        return data;
     }
 
     @Override
     public @NotNull <T> LazyOptional<T> getCapability(@NotNull Capability<T> capability, @Nullable Direction direction) {
-        if(capability == PLAYER_DATA){
+        if(capability == PLAYER_DATA_PERMANENT){
             return optional.cast();
         }
         return LazyOptional.empty();
