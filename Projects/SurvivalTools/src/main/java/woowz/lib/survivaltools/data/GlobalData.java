@@ -1,26 +1,23 @@
 package woowz.lib.survivaltools.data;
 
 import com.mojang.logging.LogUtils;
+import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraftforge.common.util.NonNullConsumer;
 import woowz.lib.survivaltools.data.providers.GlobalDataProvider;
-
-import java.awt.*;
+import woowz.lib.survivaltools.enums.ProjectTypes;
 
 public class GlobalData {
-    private int Test;
+    private ProjectTypes ProjectType = ProjectTypes.Empty;
 
-    public int GetTest(){
-        return Test;
+    public ProjectTypes GetProjectType(){
+        return ProjectType;
     }
 
-    public void MathTest(int v){
-        Test += v;
-    }
+    public void SetProjectType(ProjectTypes v){ ProjectType = v; }
 
     /*======================================================================*/
 
@@ -50,16 +47,15 @@ public class GlobalData {
             Run(player.getServer(), func);
         }
     }
-
-    public void copyFrom(GlobalData MPD){
-        Test = MPD.Test;
+    public static void Run(CommandSourceStack css, NonNullConsumer<GlobalData> func){
+        Run(css.getServer(),func);
     }
 
     public void saveNBTData(CompoundTag tag){
-        tag.putInt("test",Test);
+        tag.putInt("projecttype",ProjectTypes.ToInt(ProjectType));
     }
 
     public void loadNBTData(CompoundTag tag){
-        Test = tag.getInt("test");
+        ProjectType = ProjectTypes.FromInt(tag.getInt("projecttype"));
     }
 }

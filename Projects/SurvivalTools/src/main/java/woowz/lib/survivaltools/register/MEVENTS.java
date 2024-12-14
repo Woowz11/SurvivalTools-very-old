@@ -15,7 +15,7 @@ public class MEVENTS {
     /* Вызов каждый кадр у игрока */
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event){
-        if(event.side == LogicalSide.SERVER){
+        /*if(event.side == LogicalSide.SERVER){
             PlayerData.Run(event.player,data -> {
                 data.MathTest(1);
                 event.player.sendSystemMessage(Component.literal("TEST -> "+data.GetTest()));
@@ -24,10 +24,16 @@ public class MEVENTS {
                 data.MathTest(1);
                 event.player.sendSystemMessage(Component.literal("TEST (PERMANENT) -> "+data.GetTest()));
             });
-            GlobalData.Run(event.player, data -> {
+        }*/
+    }
+
+    @SubscribeEvent
+    public static void onServerTick(TickEvent.ServerTickEvent event){
+        /*if(event.side == LogicalSide.SERVER){
+            GlobalData.Run(event.getServer(), data -> {
                 data.MathTest(1);
-                event.player.sendSystemMessage(Component.literal("TEST (GLOBAL) -> "+data.GetTest()));
+                event.getServer().sendSystemMessage(Component.literal("TEST (GLOBAL) -> "+data.GetTest()));
             });
-        }
+        }*/
     }
 }

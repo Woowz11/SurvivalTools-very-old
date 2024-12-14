@@ -12,6 +12,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
 import woowz.lib.survivaltools.customcomponents.STText;
+import woowz.lib.survivaltools.data.GlobalData;
 import woowz.lib.survivaltools.enums.ProjectTypes;
 
 import java.util.function.Consumer;
@@ -55,6 +56,10 @@ public class STComRegisterServer {
             throw new SimpleCommandExceptionType(STText.From("commands.st.dimension.notplayer")).create();
         }
 
+        GlobalData.Run(s,data -> {
+            data.SetProjectType(project);
+        });
+
         String OnlyPlayers = "@a";
         String WithoutPlayers = "@e[type=!minecraft:player]";
         String Everyone = "@e";
@@ -91,6 +96,7 @@ public class STComRegisterServer {
 
         RunCommand(s,"xp set "+OnlyPlayers+" 0");
         RunCommand(s,"kill "+WithoutPlayers);
+        RunCommand(s,"kill "+WithoutPlayers); /* Это для выпавших предметов */
 
         if(!buildmode){
             RunCommand(s,"clear "+OnlyPlayers);
