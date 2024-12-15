@@ -4,17 +4,21 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraftforge.common.util.NonNullConsumer;
 import woowz.lib.survivaltools.data.providers.LivingEntityDataProvider;
+import woowz.lib.survivaltools.enums.AirAroundType;
 
 public class LivingEntityData {
-    private int Test;
+    /* Тип воздуха вокруг */
+    public AirAroundType AirAround = AirAroundType.Air;
 
-    public int GetTest(){
-        return Test;
-    }
-
-    public void MathTest(int v){
-        Test += v;
-    }
+    public float Oxygen = DataInfo.Normal;  /* Кислород (общий) */
+    public boolean CanBreath = true;        /* Сущность может дышать? */
+    public float GlobalTemperatureInside = DataInfo.DefaultHumanTemperatureInside;
+    public float GlobalTemperatureSkin = DataInfo.DefaultHumanTemperatureSkin;
+    public float GlobalTemperatureOutside = DataInfo.DefaultHumanTemperatureOutside;
+    public float GlobalPain = DataInfo.Min; /* Боль (общая) */
+    public float GlobalWet  = DataInfo.Min; /* Сырость (общая) */
+    public float BrainLife  = DataInfo.Max; /* Жизнь мозга (если будет очень низко, то у сущности умирает мозг) */
+    public float LifeForce  = DataInfo.Max; /* Жизненная сила (если будет очень низко то сущность умирает) */
 
     /*======================================================================*/
 
@@ -24,14 +28,14 @@ public class LivingEntityData {
     }
 
     public void copyFrom(LivingEntityData MPD){
-        Test = MPD.Test;
+        AirAround = MPD.AirAround;
     }
 
     public void saveNBTData(CompoundTag tag){
-        tag.putInt("test",Test);
+        tag.putInt("airaround",AirAroundType.ToInt(AirAround));
     }
 
     public void loadNBTData(CompoundTag tag){
-        Test = tag.getInt("test");
+        AirAround = AirAroundType.FromInt(tag.getInt("airaround"));
     }
 }
