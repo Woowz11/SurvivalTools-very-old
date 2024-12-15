@@ -8,6 +8,8 @@ import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.RegistryObject;
 import woowz.lib.survivaltools.commands.STComDimension;
 import woowz.lib.survivaltools.commands.STComRegisterServer;
+import woowz.lib.survivaltools.commands.STComSetPlayerData;
+import woowz.lib.survivaltools.commands.STComSetPlayerDebugOverlay;
 import woowz.lib.survivaltools.customcomponents.*;
 import woowz.lib.survivaltools.customcomponents.stobjects.STBlock;
 import woowz.lib.survivaltools.customcomponents.stobjects.STItem;
@@ -96,7 +98,7 @@ public class Resources {
 
     /* Команды */
     public static final List<Consumer<CommandDispatcher<CommandSourceStack>>> COMMANDS = new ArrayList<>(Arrays.asList(
-            STComDimension.register, STComRegisterServer.register
+            STComDimension.register, STComRegisterServer.register, STComSetPlayerData.register, STComSetPlayerDebugOverlay.register
     ));
 
     /* Биомы */

@@ -11,13 +11,10 @@ import woowz.lib.survivaltools.data.providers.GlobalDataProvider;
 import woowz.lib.survivaltools.enums.ProjectTypes;
 
 public class GlobalData {
-    private ProjectTypes ProjectType = ProjectTypes.Empty;
-
-    public ProjectTypes GetProjectType(){
-        return ProjectType;
-    }
-
-    public void SetProjectType(ProjectTypes v){ ProjectType = v; }
+    /* Тип проекта */
+    public ProjectTypes ProjectType = ProjectTypes.Empty;
+    /* Включён режим строительства? */
+    public boolean BuildMode = true;
 
     /*======================================================================*/
 

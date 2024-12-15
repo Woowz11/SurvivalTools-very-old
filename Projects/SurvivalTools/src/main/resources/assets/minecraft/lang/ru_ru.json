@@ -3,6 +3,8 @@
 	"commands.st.dimension"           : "Игрок телепортирован в измерение [{dimension}]!",
 	"commands.st.dimension.notplayer" : "Вызываемая сущность не игрок!",
 	"commands.st.dimension.already"   : "Игрок уже находится в этом [{dimension}] измерении!",
+	"commands.st.setdebugoverlay"     : "Установлено отладочное окно [{id}]!",
+	"commands.st.setdebugoverlay.get" : "Сейчас отладочное окно равно {id}!",
 	
 	"itemGroup.buildingBlocks" : "Природные блоки",
 	"itemGroup.coloredBlocks"  : "Природные блоки +",

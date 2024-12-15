@@ -2,7 +2,9 @@ package woowz.lib.survivaltools;
 
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import woowz.lib.survivaltools.data.sync.ModSync;
 
 @Mod(Base.ModID)
 public class Base {
@@ -13,5 +15,11 @@ public class Base {
         IEventBus bus = FMLJavaModLoadingContext.get().getModEventBus();
 
         Resources.REGISTERALL_DEFERRED(bus);
+
+        bus.addListener(this::commonSetup);
+    }
+
+    private void commonSetup(FMLCommonSetupEvent event){
+        ModSync.register();
     }
 }

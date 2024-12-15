@@ -40,6 +40,7 @@ public class PlayerData {
     public AllergyType Allergy = AllergyType.None;    /* Аллергия */
     public FearType Fear       = FearType.None;       /* Страх */
     public float Laziness = DataInfo.Min;             /* Ленивость */
+    public float Weight = DataInfo.Min;               /* Вес инвенторя */
 
     public float Nicotine = DataInfo.Min;                         /* Кол-во никотина */
     public SmokerTypes SmokerType = SmokerTypes.None;             /* Тип курильщика */
