@@ -20,27 +20,24 @@ public class ModSync {
                 .simpleChannel();
 
         /* CLIENT -> SERVER */
-        INSTANCE.messageBuilder(ModPacket.class, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(ModPacket::encode)
-                .decoder(ModPacket::new)
-                .consumerMainThread(ModPacket::handle)
+        INSTANCE.messageBuilder(MClientToServer.class, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(MClientToServer::encode)
+                .decoder(MClientToServer::new)
+                .consumerMainThread(MClientToServer::handle)
                 .add();
 
         /* SERVER -> CLIENT */
-        INSTANCE.messageBuilder(ModPacket2.class, NetworkDirection.PLAY_TO_CLIENT)
-                .encoder(ModPacket2::encode)
-                .decoder(ModPacket2::new)
-                .consumerMainThread(ModPacket2::handle)
+        INSTANCE.messageBuilder(MServerToClient.class, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(MServerToClient::encode)
+                .decoder(MServerToClient::new)
+                .consumerMainThread(MServerToClient::handle)
                 .add();
     }
 
-    public static <MSG> void sendToServer(MSG msg){
+    public static <MSG> void ClientToServer(MSG msg){
         INSTANCE.send(msg, PacketDistributor.SERVER.noArg());
     }
-    /*public static <MSG> void sendToPlayer(MSG msg){
-        INSTANCE.send(msg,PacketDistributor.ALL.noArg());
-    }*/
-    public static <MSG> void sendToPlayer(ServerPlayer player,MSG msg){
+    public static <MSG> void ServerToClient(ServerPlayer player,MSG msg){
         INSTANCE.send(msg,PacketDistributor.PLAYER.with(player));
     }
 }

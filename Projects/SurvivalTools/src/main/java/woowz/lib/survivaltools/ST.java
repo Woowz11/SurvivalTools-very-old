@@ -1,16 +1,27 @@
 package woowz.lib.survivaltools;
 
+import com.mojang.logging.LogUtils;
+import io.netty.buffer.ByteBuf;
+import io.netty.buffer.Unpooled;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jline.utils.Log;
 import woowz.lib.survivaltools.blockstateproperties.STBlockDirectionRotation;
+import woowz.lib.survivaltools.customcomponents.datastorage.DataStorage;
+import woowz.lib.survivaltools.customcomponents.datastorage.PlayerDataPermanentStorage;
+import woowz.lib.survivaltools.customcomponents.datastorage.PlayerDataStorage;
 
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 public class ST {
@@ -32,6 +43,77 @@ public class ST {
             rmap.put(entry.getValue(),entry.getKey());
         }
         return rmap;
+    }
+
+    /* В строка */
+    /*public static ByteBuf ToByteBuf(Object obj){
+        if(obj instanceof Integer){
+            return Unpooled.copyInt((int)obj);
+        }else if(obj instanceof Float){
+            return Unpooled.copyFloat((float)obj);
+        }else if(obj instanceof Double){
+            return Unpooled.copyDouble((double)obj);
+        }else if(obj instanceof Long){
+            return Unpooled.copyLong((long)obj);
+        }else if(obj instanceof Boolean){
+            return Unpooled.copyBoolean((boolean) obj);
+        }else if(obj instanceof String){
+            return Unpooled.wrappedBuffer(((String)obj).getBytes());
+        }else if(obj instanceof Enum<?>){
+            return Unpooled.wrappedBuffer(((Enum)obj).name().getBytes());
+        }else if (obj instanceof PlayerDataStorage) {
+            return DataStorage.toByteBuf((PlayerDataStorage)obj);
+        }else if (obj instanceof PlayerDataPermanentStorage) {
+            return DataStorage.toByteBuf((PlayerDataPermanentStorage)obj);
+        }
+
+        LogUtils.getLogger().warn("Not found convert ["+obj.getClass().getName()+"] to ByteBuf!");
+        return Unpooled.EMPTY_BUFFER;
+    }*/
+
+    /* Из строки */
+    /*public static <T> T FromByteBuf(ByteBuf buf, Class<T> clazz){
+        if(clazz.equals(Integer.class)){
+            return clazz.cast(buf.readInt());
+        }else if(clazz.equals(Float.class)){
+            return clazz.cast(buf.readFloat());
+        }else if(clazz.equals(Double.class)){
+            return clazz.cast(buf.readDouble());
+        }else if(clazz.equals(Long.class)){
+            return clazz.cast(buf.readLong());
+        }else if(clazz.equals(Boolean.class)){
+            return clazz.cast(buf.readBoolean());
+        }else if(clazz.equals(String.class)){
+            return clazz.cast(buf.toString(StandardCharsets.UTF_8));
+        }else if(clazz.isEnum()){
+            return clazz.cast(Enum.valueOf((Class<Enum>)clazz,buf.toString(StandardCharsets.UTF_8)));
+        }else if (clazz.equals(PlayerDataStorage.class)) {
+            return clazz.cast(DataStorage.fromByteBuf(buf,PlayerDataStorage.class));
+        }else if (clazz.equals(PlayerDataPermanentStorage.class)) {
+            return clazz.cast(DataStorage.fromByteBuf(buf,PlayerDataPermanentStorage.class));
+        }
+
+        LogUtils.getLogger().warn("Not found convert ByteBuf to ["+clazz.getName()+"]!");
+        return (T)new Object();
+    }*/
+
+    /* Конвертировать список в массив */
+    public static <T> T[] ListToArray(List<T> list){
+        @SuppressWarnings("unchecked")
+        T[] array = (T[]) new Object[list.size()];
+        for(int i = 0; i < list.size(); i++){
+            array[i] = list.get(i);
+        }
+        return array;
+    }
+
+    /* Конвертировать список в массив байтов */
+    public static byte[] ListToByteArray(List<Byte> list){
+        byte[] array = new byte[list.size()];
+        for(int i = 0; i < list.size(); i++){
+            array[i] = list.get(i).byteValue();
+        }
+        return array;
     }
 
     /* Удалить концовку */

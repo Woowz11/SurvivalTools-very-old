@@ -7,14 +7,11 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.common.util.NonNullConsumer;
+import woowz.lib.survivaltools.customcomponents.datastorage.GlobalDataStorage;
 import woowz.lib.survivaltools.data.providers.GlobalDataProvider;
-import woowz.lib.survivaltools.enums.ProjectTypes;
 
 public class GlobalData {
-    /* Тип проекта */
-    public ProjectTypes ProjectType = ProjectTypes.Empty;
-    /* Включён режим строительства? */
-    public boolean BuildMode = true;
+    public GlobalDataStorage info = new GlobalDataStorage();
 
     /*======================================================================*/
 
@@ -48,11 +45,15 @@ public class GlobalData {
         Run(css.getServer(),func);
     }
 
+    public void copyFrom(GlobalData old){
+        info.copyFrom(info,old.info);
+    }
+
     public void saveNBTData(CompoundTag tag){
-        tag.putInt("projecttype",ProjectTypes.ToInt(ProjectType));
+        info.saveNBTData(info,tag);
     }
 
     public void loadNBTData(CompoundTag tag){
-        ProjectType = ProjectTypes.FromInt(tag.getInt("projecttype"));
+        info.loadNBTData(info,tag);
     }
 }

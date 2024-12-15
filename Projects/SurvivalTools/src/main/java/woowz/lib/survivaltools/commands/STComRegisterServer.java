@@ -57,8 +57,8 @@ public class STComRegisterServer {
         }
 
         GlobalData.Run(s,data -> {
-            data.ProjectType = project;
-            data.BuildMode = buildmode;
+            data.info.ProjectType = project;
+            data.info.BuildMode = buildmode;
         });
 
         String OnlyPlayers = "@a";

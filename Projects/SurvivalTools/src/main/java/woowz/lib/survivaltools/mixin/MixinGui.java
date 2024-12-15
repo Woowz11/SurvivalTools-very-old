@@ -50,13 +50,10 @@ public class MixinGui {
         if (this.minecraft.options.getCameraType().isFirstPerson()) {
             this.scopeScale = 0.5F;
         }
-
-        /*PlayerDataPermanent.Run(this.minecraft.player,data -> {
-            this.minecraft.player.sendSystemMessage(Component.literal("OVERLAY ID = "+data.DebugOverlayID));
-            if(data.DebugOverlayID>-1){
-                this.renderTextureOverlay(guigraph, DEBUGOVERLAY_LOCATION, 1.0F);
-            }
-        });*/
+        
+        if(PlayerDataPermanent.clientinfo.DebugOverlayID>-1){
+            this.renderTextureOverlay(guigraph, DEBUGOVERLAY_LOCATION, 1.0F);
+        }
     }
 
     private void renderVignette(GuiGraphics guigraph, @Nullable Entity ent) {

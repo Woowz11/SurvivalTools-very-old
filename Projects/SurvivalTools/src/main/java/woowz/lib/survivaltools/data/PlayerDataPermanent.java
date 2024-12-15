@@ -5,10 +5,13 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.util.NonNullConsumer;
+import woowz.lib.survivaltools.customcomponents.datastorage.DataStorage;
+import woowz.lib.survivaltools.customcomponents.datastorage.PlayerDataPermanentStorage;
 import woowz.lib.survivaltools.data.providers.PlayerDataPermanentProvider;
 
 public class PlayerDataPermanent {
-    public int DebugOverlayID = -1; /* Отладочный оверлей */
+    public PlayerDataPermanentStorage info = new PlayerDataPermanentStorage();
+    public static PlayerDataPermanentStorage clientinfo  = new PlayerDataPermanentStorage();
 
     /*======================================================================*/
 
@@ -24,15 +27,15 @@ public class PlayerDataPermanent {
         Run(css.getPlayer(),func);
     }
 
-    public void copyFrom(PlayerDataPermanent MPD){
-        DebugOverlayID = MPD.DebugOverlayID;
+    public void copyFrom(PlayerDataPermanent old){
+        DataStorage.copyFrom(info,old.info);
     }
 
     public void saveNBTData(CompoundTag tag){
-        tag.putInt("debugoverlayid",DebugOverlayID);
+        PlayerDataPermanentStorage.saveNBTData(info,tag);
     }
 
     public void loadNBTData(CompoundTag tag){
-        DebugOverlayID = tag.getInt("debugoverlayid");
+        PlayerDataPermanentStorage.loadNBTData(info,tag);
     }
 }

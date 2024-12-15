@@ -3,14 +3,11 @@ package woowz.lib.survivaltools.data;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.common.util.NonNullConsumer;
+import woowz.lib.survivaltools.customcomponents.datastorage.EntityDataStorage;
 import woowz.lib.survivaltools.data.providers.EntityDataProvider;
-import woowz.lib.survivaltools.enums.EntityRadiationType;
 
 public class EntityData {
-    /* Радиактивность сущности */
-    public float Radiation = DataInfo.Min;
-    /* Тип принятия радиации */
-    public EntityRadiationType EntityRadiation = EntityRadiationType.Accept;
+    public EntityDataStorage info = new EntityDataStorage();
 
     /*======================================================================*/
 
@@ -19,15 +16,15 @@ public class EntityData {
         ent.getCapability(EntityDataProvider.ENTITY_DATA).ifPresent(func);
     }
 
-    public void copyFrom(EntityData MPD){
-
+    public void copyFrom(EntityData old){
+        info.copyFrom(info,old.info);
     }
 
     public void saveNBTData(CompoundTag tag){
-
+        info.saveNBTData(info,tag);
     }
 
     public void loadNBTData(CompoundTag tag){
-
+        info.loadNBTData(info,tag);
     }
 }

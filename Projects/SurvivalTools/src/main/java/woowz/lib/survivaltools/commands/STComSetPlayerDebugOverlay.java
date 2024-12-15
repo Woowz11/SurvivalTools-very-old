@@ -38,10 +38,10 @@ public class STComSetPlayerDebugOverlay {
         PlayerDataPermanent.Run(s,data->{
             if(get){
                 s.sendSuccess(() -> {
-                    return STText.MakeGreen(STText.From("commands.st.setdebugoverlay.get","{id}",""+data.DebugOverlayID));
+                    return STText.MakeGreen(STText.From("commands.st.setdebugoverlay.get","{id}",""+data.info.DebugOverlayID));
                 }, true);
             }else {
-                data.DebugOverlayID = id;
+                data.info.DebugOverlayID = id;
                 s.sendSuccess(() -> {
                     return STText.MakeGreen(STText.From("commands.st.setdebugoverlay","{id}",""+id));
                 }, true);
