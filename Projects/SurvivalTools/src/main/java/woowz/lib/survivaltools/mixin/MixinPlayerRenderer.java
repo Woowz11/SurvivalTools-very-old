@@ -33,8 +33,6 @@ public class MixinPlayerRenderer extends LivingEntityRenderer<AbstractClientPlay
         PlayerModel<AbstractClientPlayer> playermodel = (PlayerModel)this.getModel();
         if (aplayer.isSpectator()) {
             playermodel.setAllVisible(true);
-            //playermodel.head.visible = true;
-            //playermodel.hat.visible = true;
         } else {
             playermodel.setAllVisible(true);
             playermodel.crouching = aplayer.isCrouching();

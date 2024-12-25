@@ -96,11 +96,6 @@ public class Resources {
 
     ));
 
-    /* Команды */
-    public static final List<Consumer<CommandDispatcher<CommandSourceStack>>> COMMANDS = new ArrayList<>(Arrays.asList(
-            STComDimension.register, STComRegisterServer.register, STComSetPlayerData.register, STComSetPlayerDebugOverlay.register
-    ));
-
     /* Биомы */
     public static final List<String> BIOMES = new ArrayList<>(Arrays.asList(
             "backrooms"
@@ -109,6 +104,11 @@ public class Resources {
     /* Измерения */
     public static final List<String> DIMENSIONS = new ArrayList<>(Arrays.asList(
             "backrooms"
+    ));
+
+    /* Команды */
+    public static final List<Consumer<CommandDispatcher<CommandSourceStack>>> COMMANDS = new ArrayList<>(Arrays.asList(
+            STComDimension.register, STComRegisterServer.register, STComSetPlayerData.register, STComSetPlayerDebugOverlay.register
     ));
 
     /*======================================================================*/

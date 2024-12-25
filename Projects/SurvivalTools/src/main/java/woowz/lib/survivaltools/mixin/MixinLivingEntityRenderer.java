@@ -24,6 +24,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import javax.annotation.Nullable;
 import java.util.Iterator;
@@ -41,27 +42,33 @@ public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extend
     @Shadow
     protected final List<RenderLayer<T, M>> layers = Lists.newArrayList();
 
+    @Inject(at = @At(value = "HEAD"), cancellable = true, method = "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;shouldShowName(Lnet/minecraft/world/entity/LivingEntity;)Z")
+    private void shouldShowName(T ent, CallbackInfoReturnable<Boolean> info) {
+        info.cancel();
+        info.setReturnValue(false);
+    }
+
     @Inject(at = @At(value = "HEAD"), cancellable = true, method = "Lnet/minecraft/client/renderer/entity/LivingEntityRenderer;render(Lnet/minecraft/world/entity/LivingEntity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V")
-    private void render(T p_115308_, float p_115309_, float p_115310_, PoseStack p_115311_, MultiBufferSource p_115312_, int p_115313_, CallbackInfo info) {
+    private void render(T entity, float p_115309_, float eyeheight, PoseStack p_115311_, MultiBufferSource p_115312_, int p_115313_, CallbackInfo info) {
         info.cancel();
 
         LivingEntityRenderer LER = (LivingEntityRenderer)((Object)this);
 
-        if (!ForgeEventFactoryClient.onRenderLivingPre(p_115308_, LER, p_115310_, p_115311_, p_115312_, p_115313_)) {
+        if (!ForgeEventFactoryClient.onRenderLivingPre(entity, LER, eyeheight, p_115311_, p_115312_, p_115313_)) {
             p_115311_.pushPose();
-            LER.getModel().attackTime = getAttackAnim(p_115308_, p_115310_);
-            boolean shouldSit = p_115308_.isPassenger() && p_115308_.getVehicle() != null && p_115308_.getVehicle().shouldRiderSit();
+            LER.getModel().attackTime = getAttackAnim(entity, eyeheight);
+            boolean shouldSit = entity.isPassenger() && entity.getVehicle() != null && entity.getVehicle().shouldRiderSit();
             LER.getModel().riding = shouldSit;
-            LER.getModel().young = p_115308_.isBaby();
-            float f = Mth.rotLerp(p_115310_, p_115308_.yBodyRotO, p_115308_.yBodyRot);
-            float f1 = Mth.rotLerp(p_115310_, p_115308_.yHeadRotO, p_115308_.yHeadRot);
+            LER.getModel().young = entity.isBaby();
+            float f = Mth.rotLerp(eyeheight, entity.yBodyRotO, entity.yBodyRot);
+            float f1 = Mth.rotLerp(eyeheight, entity.yHeadRotO, entity.yHeadRot);
             float f2 = f1 - f;
             float f7;
             if (shouldSit) {
-                Entity var12 = p_115308_.getVehicle();
+                Entity var12 = entity.getVehicle();
                 if (var12 instanceof LivingEntity) {
                     LivingEntity livingentity = (LivingEntity)var12;
-                    f = Mth.rotLerp(p_115310_, livingentity.yBodyRotO, livingentity.yBodyRot);
+                    f = Mth.rotLerp(eyeheight, livingentity.yBodyRotO, livingentity.yBodyRot);
                     f2 = f1 - f;
                     f7 = Mth.wrapDegrees(f2);
                     if (f7 < -85.0F) {
@@ -81,30 +88,30 @@ public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extend
                 }
             }
 
-            float f6 = Mth.lerp(p_115310_, p_115308_.xRotO, p_115308_.getXRot());
+            float f6 = Mth.lerp(eyeheight, entity.xRotO, entity.getXRot());
 
             f2 = Mth.wrapDegrees(f2);
             float f9;
-            if (p_115308_.hasPose(Pose.SLEEPING)) {
-                Direction direction = p_115308_.getBedOrientation();
+            if (entity.hasPose(Pose.SLEEPING)) {
+                Direction direction = entity.getBedOrientation();
                 if (direction != null) {
-                    f9 = p_115308_.getEyeHeight(Pose.STANDING) - 0.1F;
+                    f9 = entity.getEyeHeight(Pose.STANDING) - 0.1F;
                     p_115311_.translate((float)(-direction.getStepX()) * f9, 0.0F, (float)(-direction.getStepZ()) * f9);
                 }
             }
 
-            f7 = p_115308_.getScale();
+            f7 = entity.getScale();
             p_115311_.scale(f7, f7, f7);
-            f9 = getBob(p_115308_, p_115310_);
-            setupRotations(p_115308_, p_115311_, f9, f, p_115310_, f7);
+            f9 = getBob(entity, eyeheight);
+            setupRotations(entity, p_115311_, f9, f, eyeheight, f7);
             p_115311_.scale(-1.0F, -1.0F, 1.0F);
             p_115311_.translate(0.0F, -1.501F, 0.0F);
             float f4 = 0.0F;
             float f5 = 0.0F;
-            if (!shouldSit && p_115308_.isAlive()) {
-                f4 = p_115308_.walkAnimation.speed(p_115310_);
-                f5 = p_115308_.walkAnimation.position(p_115310_);
-                if (p_115308_.isBaby()) {
+            if (!shouldSit && entity.isAlive()) {
+                f4 = entity.walkAnimation.speed(eyeheight);
+                f5 = entity.walkAnimation.position(eyeheight);
+                if (entity.isBaby()) {
                     f5 *= 3.0F;
                 }
 
@@ -113,31 +120,31 @@ public abstract class MixinLivingEntityRenderer<T extends LivingEntity, M extend
                 }
             }
 
-            LER.getModel().prepareMobModel(p_115308_, f5, f4, p_115310_);
-            LER.getModel().setupAnim(p_115308_, f5, f4, f9, f2, f6);
+            LER.getModel().prepareMobModel(entity, f5, f4, eyeheight);
+            LER.getModel().setupAnim(entity, f5, f4, f9, f2, f6);
             Minecraft minecraft = Minecraft.getInstance();
-            boolean flag = isBodyVisible(p_115308_);
-            boolean flag1 = !flag && !p_115308_.isInvisibleTo(minecraft.player);
-            boolean flag2 = minecraft.shouldEntityAppearGlowing(p_115308_);
-            RenderType rendertype = getRenderType(p_115308_, flag, flag1, flag2);
+            boolean flag = isBodyVisible(entity);
+            boolean flag1 = !flag && !entity.isInvisibleTo(minecraft.player);
+            boolean flag2 = minecraft.shouldEntityAppearGlowing(entity);
+            RenderType rendertype = getRenderType(entity, flag, flag1, flag2);
             if (rendertype != null) {
                 VertexConsumer vertexconsumer = p_115312_.getBuffer(rendertype);
-                int i = LivingEntityRenderer.getOverlayCoords(p_115308_, 0);
+                int i = LivingEntityRenderer.getOverlayCoords(entity, 0);
                 LER.getModel().renderToBuffer(p_115311_, vertexconsumer, p_115313_, i, flag1 ? 654311423 : -1);
             }
 
-            if (!p_115308_.isSpectator()) {
+            if (!entity.isSpectator()) {
                 Iterator var26 = layers.iterator();
 
                 while(var26.hasNext()) {
                     RenderLayer<T, M> renderlayer = (RenderLayer)var26.next();
-                    renderlayer.render(p_115311_, p_115312_, p_115313_, p_115308_, f5, f4, p_115310_, f9, f2, f6);
+                    renderlayer.render(p_115311_, p_115312_, p_115313_, entity, f5, f4, eyeheight, f9, f2, f6);
                 }
             }
 
             p_115311_.popPose();
-            super.render(p_115308_, p_115309_, p_115310_, p_115311_, p_115312_, p_115313_);
-            ForgeEventFactoryClient.onRenderLivingPost(p_115308_, LER, p_115310_, p_115311_, p_115312_, p_115313_);
+            super.render(entity, p_115309_, eyeheight, p_115311_, p_115312_, p_115313_);
+            ForgeEventFactoryClient.onRenderLivingPost(entity, LER, eyeheight, p_115311_, p_115312_, p_115313_);
         }
     }
 

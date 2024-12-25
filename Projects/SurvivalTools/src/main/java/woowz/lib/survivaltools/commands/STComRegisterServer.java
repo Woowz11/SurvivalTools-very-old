@@ -21,7 +21,7 @@ public class STComRegisterServer {
     public static Consumer<CommandDispatcher<CommandSourceStack>> register = dispatcher -> {
         dispatcher.register(
                 Commands.literal("registerserver")
-                        .requires(source -> source.hasPermission(4))
+                        .requires(source -> source.hasPermission(Commands.LEVEL_OWNERS))
                         .then(Commands.argument("projecttype", StringArgumentType.word())
                                 .suggests((context, builder) -> {
                                     for (ProjectTypes type : ProjectTypes.values()){

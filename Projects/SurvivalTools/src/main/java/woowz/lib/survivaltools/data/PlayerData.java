@@ -4,13 +4,17 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.util.NonNullConsumer;
 import woowz.lib.survivaltools.customcomponents.datastorage.DataStorage;
-import woowz.lib.survivaltools.customcomponents.datastorage.PlayerDataPermanentStorage;
 import woowz.lib.survivaltools.customcomponents.datastorage.PlayerDataStorage;
 import woowz.lib.survivaltools.data.providers.PlayerDataProvider;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 public class PlayerData {
     public PlayerDataStorage info = new PlayerDataStorage();
     public static PlayerDataStorage clientinfo = new PlayerDataStorage();
+    public static Map<String,PlayerDataStorage> clientinfos = new HashMap<>();
 
     /*======================================================================*/
 
@@ -24,7 +28,7 @@ public class PlayerData {
     }
 
     public void saveNBTData(CompoundTag tag){
-        PlayerDataPermanentStorage.saveNBTData(info,tag);
+        PlayerDataStorage.saveNBTData(info,tag);
     }
 
     public void loadNBTData(CompoundTag tag){

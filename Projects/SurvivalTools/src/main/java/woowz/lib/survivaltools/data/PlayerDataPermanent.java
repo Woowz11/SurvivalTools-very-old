@@ -7,11 +7,17 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.common.util.NonNullConsumer;
 import woowz.lib.survivaltools.customcomponents.datastorage.DataStorage;
 import woowz.lib.survivaltools.customcomponents.datastorage.PlayerDataPermanentStorage;
+import woowz.lib.survivaltools.customcomponents.datastorage.PlayerDataStorage;
 import woowz.lib.survivaltools.data.providers.PlayerDataPermanentProvider;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
 
 public class PlayerDataPermanent {
     public PlayerDataPermanentStorage info = new PlayerDataPermanentStorage();
     public static PlayerDataPermanentStorage clientinfo  = new PlayerDataPermanentStorage();
+    public static Map<String, PlayerDataPermanentStorage> clientinfos = new HashMap<>();
 
     /*======================================================================*/
 

@@ -19,7 +19,7 @@ public class STComDimension {
     public static Consumer<CommandDispatcher<CommandSourceStack>> register = dispatcher -> {
         dispatcher.register(
                 Commands.literal("dimension")
-                        .requires(source -> source.hasPermission(3))
+                        .requires(source -> source.hasPermission(Commands.LEVEL_ADMINS))
                         .then(Commands.argument("dimension", DimensionArgument.dimension())
                                 .executes(STComDimension::execute)
                         )

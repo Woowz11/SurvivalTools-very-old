@@ -7,13 +7,17 @@
     "MixinBlock",
     "MixinChunkSerializer",
     "MixinCreativeModeTabs",
+    "MixinEntity",
+    "MixinEntityType",
     "MixinExplosion",
     "MixinFallingBlock",
+    "MixinLivingEntity",
     "MixinPlayer"
   ],
   "client": [
     "MixinCamera",
     "MixinDeathScreen",
+    "MixinEntityRenderer",
     "MixinGui",
     "MixinLivingEntityRenderer",
     "MixinLogoRenderer",

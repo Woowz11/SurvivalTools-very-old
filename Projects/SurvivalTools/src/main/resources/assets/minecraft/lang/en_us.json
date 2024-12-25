@@ -4,7 +4,7 @@
 	"commands.st.dimension.notplayer" : "Selected entity is not a player!",
 	"commands.st.dimension.already"   : "Player is already in this [{dimension}] dimension!",
 	"commands.st.setdebugoverlay"     : "Debug window [{id}] installed!",
-	"commands.st.setdebugoverlay.get" : "Debug window is equal {id}!",
+	"commands.st.setplayerdata"       : "Игроку установлен параметр {name} на {value}!",
 	
 	"itemGroup.buildingBlocks" : "Natural Blocks",
 	"itemGroup.coloredBlocks"  : "Natural Blocks +",
@@ -19,5 +19,29 @@
 	
 	"itemGroup.hotbar"         : "Saved Objects",
 	
-	"title.credits": "When the license is written, it will appear here!"
+	"title.credits": "When the license is written, it will appear here!",
+	
+	# доделать
+	"debugwindow.id"           : "ID",
+	"debugwindow.idk"          : "?",
+	"debugwindow.livestats"    : "Жизненные показатели",
+	"debugwindow.notcreated"   : "Ещё не создано отладочное окно с таким ID!",
+	"debugwindow.base"         : "Основное",
+	"debugwindow.nickname"     : "Никнейм",
+	"debugwindow.nutrition"    : "Питание",
+	"debugwindow.food"         : "Еда",
+	"debugwindow.water"        : "Вода",
+	"debugwindow.vitamine_a"   : "Витамин A",
+	"debugwindow.vitamine_b"   : "Витамин B",
+	"debugwindow.vitamine_c"   : "Витамин C",
+	"debugwindow.vitamine_d"   : "Витамин D",
+	"debugwindow.vitamine_e"   : "Витамин E",
+	"debugwindow.stats"        : "Показатели",
+	"debugwindow.vomit"        : "Тошнота",
+	"debugwindow.stamine"      : "Стамина",
+	"debugwindow.stamine_main" : "Дневная стамина",
+	"debugwindow.poo"          : "Кака",
+	"debugwindow.pee"          : "Пипи",
+	"debugwindow.muscles"      : "Мускулы",
+	"debugwindow.fat"          : "Жир"
 }

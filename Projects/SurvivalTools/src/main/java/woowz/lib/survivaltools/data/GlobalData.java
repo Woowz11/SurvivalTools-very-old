@@ -12,6 +12,7 @@ import woowz.lib.survivaltools.data.providers.GlobalDataProvider;
 
 public class GlobalData {
     public GlobalDataStorage info = new GlobalDataStorage();
+    public static GlobalDataStorage clientinfo = new GlobalDataStorage();
 
     /*======================================================================*/
 

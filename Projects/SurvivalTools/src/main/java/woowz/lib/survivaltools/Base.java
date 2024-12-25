@@ -6,6 +6,8 @@ import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import woowz.lib.survivaltools.data.sync.ModSync;
 
+import java.lang.reflect.InvocationTargetException;
+
 @Mod(Base.ModID)
 public class Base {
 

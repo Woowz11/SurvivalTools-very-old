@@ -7,11 +7,13 @@ import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.SimpleChannel;
 import woowz.lib.survivaltools.Base;
+import woowz.lib.survivaltools.data.sync.actions.MCtSSetPlayerValue;
+import woowz.lib.survivaltools.data.sync.actions.MStCPlayerDataStorage;
 
 public class ModSync {
     private static SimpleChannel INSTANCE;
 
-    public static void register(){
+    public static void register() {
         INSTANCE = ChannelBuilder.named(
                 ResourceLocation.fromNamespaceAndPath(Base.ModID,"main"))
                 .serverAcceptedVersions((status,version)-> true)
@@ -20,17 +22,17 @@ public class ModSync {
                 .simpleChannel();
 
         /* CLIENT -> SERVER */
-        INSTANCE.messageBuilder(MClientToServer.class, NetworkDirection.PLAY_TO_SERVER)
-                .encoder(MClientToServer::encode)
-                .decoder(MClientToServer::new)
-                .consumerMainThread(MClientToServer::handle)
+        INSTANCE.messageBuilder(MCtSSetPlayerValue.class, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(MCtSSetPlayerValue::encode)
+                .decoder(MCtSSetPlayerValue::new)
+                .consumerMainThread(MCtSSetPlayerValue::handle)
                 .add();
 
         /* SERVER -> CLIENT */
-        INSTANCE.messageBuilder(MServerToClient.class, NetworkDirection.PLAY_TO_CLIENT)
-                .encoder(MServerToClient::encode)
-                .decoder(MServerToClient::new)
-                .consumerMainThread(MServerToClient::handle)
+        INSTANCE.messageBuilder(MStCPlayerDataStorage.class, NetworkDirection.PLAY_TO_CLIENT)
+                .encoder(MStCPlayerDataStorage::encode)
+                .decoder(MStCPlayerDataStorage::new)
+                .consumerMainThread(MStCPlayerDataStorage::handle)
                 .add();
     }
 
